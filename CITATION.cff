@@ -8,6 +8,6 @@ authors:
     given-names: Ebrahim Khaled
     orcid: "https://orcid.org/0009-0006-7839-8778"
     affiliation: "Alexandria University"
-version: 1.1.0
+version: 1.1.1
 date-released: 2026-12-10
 repository-code: "https://github.com/ebrahimkhaled/treeipf-reproducibility"

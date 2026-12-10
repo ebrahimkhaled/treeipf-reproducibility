@@ -9,12 +9,34 @@ res <- file.path(root_dir, "results")
 tab_dir <- file.path(root_dir, "manuscript", "tables")
 dir.create(tab_dir, showWarnings = FALSE)
 
-f3 <- function(x, d = 3) ifelse(is.na(x), "--", formatC(x, format = "f", digits = d))
-pct <- function(x, d = 0) ifelse(is.na(x), "--", paste0(formatC(100 * x, format = "f", digits = d)))
+# a value that rounds to zero is printed without a minus sign ("0", not "-0")
+nz <- function(s) sub("^-(0(\\.0+)?)$", "\\1", s)
+f3 <- function(x, d = 3) ifelse(is.na(x), "--", nz(formatC(x, format = "f", digits = d)))
+pct <- function(x, d = 0) ifelse(is.na(x), "--", nz(formatC(100 * x, format = "f", digits = d)))
 neg <- function(s) gsub("^-", "$-$", s)
 rd <- function(f) { p <- file.path(res, f); if (file.exists(p)) fread(p) else NULL }
 write_tab <- function(lines, name) writeLines(lines, file.path(tab_dir, name))
 fam_lab <- c(gaussian = "Linear", binomial = "Logistic")
+# two-line column head
+h2 <- function(a, b) sprintf("\\begin{tabular}[b]{@{}c@{}}%s\\\\%s\\end{tabular}", a, b)
+# Monte Carlo SE of a proportion p estimated from R cohorts
+mc_prop <- function(p, R) sqrt(p * (1 - p) / R)
+
+# readable predictor labels (as in the main text)
+ist_lab <- c(age10 = "Age (per 10 years)", female = "Female sex", sbp10 = "Systolic BP (per 10 mmHg)",
+             consc_drowsy = "Impaired consciousness", ratrial = "Atrial fibrillation", ct_inf = "Infarct on CT",
+             rdef1 = "Facial deficit", rdef2 = "Arm or hand deficit")
+phys_lab <- c(age10 = "Age (per 10 years)", female = "Female sex", hr10 = "Highest heart rate (per 10/min)",
+              sbp10 = "Lowest systolic BP (per 10 mmHg)", temp_max = "Highest temperature ($^{\\circ}$C)",
+              gcs_min = "Lowest GCS", bun10 = "Highest urea (per 10 mg/dL)", creat_max = "Highest creatinine (mg/dL)",
+              wbc10 = "Highest white cell count (per $10\\times10^{3}/\\mu$L)", mechvent = "Mechanical ventilation")
+pima_lab <- c(npreg = "Pregnancies", glu = "Plasma glucose (mg/dL)", bp = "Diastolic BP (mmHg)",
+              skin = "Triceps skinfold (mm)", bmi = "BMI (kg/m$^2$)", ped = "Diabetes pedigree", age = "Age (years)")
+# IST country codes (data/ist_country_codes.csv) as country names
+ist_country <- c(UK = "United Kingdom", ITAL = "Italy", SWIT = "Switzerland", POLA = "Poland", NETH = "Netherlands",
+                 SWED = "Sweden", AUSL = "Australia", NORW = "Norway", ARGE = "Argentina", SPAI = "Spain",
+                 NEW = "New Zealand", CZEC = "Czech Republic")
+lab_or_code <- function(x, map) ifelse(x %in% names(map), map[x], x)
 
 # ---- Table 2: TreeIPF across Study 1 -------------------------------------------
 tab_study1 <- function() {
@@ -84,10 +106,8 @@ tab_libs <- function() {
 tab_ist <- function() {
   ma <- rd("ist_meta_analysis.csv")
   if (is.null(ma)) return(invisible())
-  lab <- c(age10 = "Age (per 10 years)", female = "Female sex", sbp10 = "Systolic BP (per 10 mmHg)",
-           consc_drowsy = "Impaired consciousness", ratrial = "Atrial fibrillation", ct_inf = "Infarct on CT",
-           rdef1 = "Facial deficit", rdef2 = "Arm or hand deficit")
-  st <- c("Gold: GLM in all 12", "All 12 from ensembles: TreeIPF", "All 12 from ensembles: TreeIPF + bootstrap",
+  lab <- ist_lab
+  st <-c("Gold: GLM in all 12", "All 12 from ensembles: TreeIPF", "All 12 from ensembles: TreeIPF + bootstrap",
           "All 12 from ensembles: Unif-rootn", "All 12 from ensembles: Naive-Unif")
   cell <- function(e) sprintf("%s (%s, %s)", f3(e$OR, 2), f3(e$OR_lb, 2), f3(e$OR_ub, 2))
   L <- c("\\begin{table*}[!t]",
@@ -110,14 +130,17 @@ tab_ist <- function() {
 }
 
 # ---- Additional file tables ----------------------------------------------------------
-longtab <- function(d, cols, heads, caption, label, name, align) {
+# pre: optional settings (e.g. a smaller \tabcolsep) kept local to this table by a group
+longtab <- function(d, cols, heads, caption, label, name, align, pre = NULL) {
   d <- copy(d)
   for (cc in cols) if (is.character(d[[cc]])) d[[cc]] <- ifelse(grepl("^\\$", d[[cc]]), d[[cc]], gsub("_", "\\_", d[[cc]], fixed = TRUE))
   L <- c(sprintf("\\begin{longtable}{%s}", align), sprintf("\\caption{%s}\\label{%s}\\\\", caption, label), "\\toprule",
          paste(heads, collapse = " & "), "\\\\ \\midrule \\endfirsthead", "\\toprule", paste(heads, collapse = " & "),
          "\\\\ \\midrule \\endhead", "\\bottomrule \\endfoot")
   for (i in seq_len(nrow(d))) L <- c(L, paste0(paste(vapply(cols, function(cc) as.character(d[[cc]][i]), ""), collapse = " & "), " \\\\"))
-  write_tab(c(L, "\\end{longtable}"), name)
+  L <- c(L, "\\end{longtable}")
+  if (!is.null(pre)) L <- c(paste0("{", pre), L, "}")
+  write_tab(L, name)
 }
 
 tab_s1 <- function() {
@@ -147,18 +170,20 @@ tab_s2 <- function() {
   longtab(d, c("scenario", "family", "n", "term", "meth", "t", "b", "s", "c", "r", "na"),
           c("Setting", "Model", "$n$", "Term", "Method", "Target", "Bias", "SE/SD", "Cover", "Reject", "Not split"),
           "Study 5: wrong working model (nonlinear), rare events and $p=12$. Target: $\\theta_{\\mathcal I}$ unless stated.",
-          "tab:s2", "tab_s2_study5.tex", "lllllrrrrrr")
+          "tab:s2", "tab_s2_study5.tex", "lllllrrrrrr", pre = "\\setlength{\\tabcolsep}{2.6pt}")
 }
 
 tab_s3 <- function() {
   b <- rd("sim_S6_bootstrap.csv"); if (is.null(b)) return(invisible())
   b[, family := fam_lab[family]]; setorder(b, scenario, family, n, rho, term)
+  b[, wm := c(linear = "correct", nonlinear = "misspecified")[scenario]]
   b[, `:=`(b0 = neg(f3(bias)), b1 = neg(f3(bias_bc)), c0 = f3(cov_model, 2), c1 = f3(cov_boot, 2), c2 = f3(cov_bc, 2), c3 = f3(cov_basic, 2),
            s0 = f3(mean_se_model), s1 = f3(mean_se_boot), sd0 = f3(emp_sd))]
-  longtab(b, c("scenario", "family", "n", "rho", "term", "b0", "b1", "sd0", "s0", "s1", "c0", "c1", "c2", "c3"),
-          c("Setting", "Model", "$n$", "$\\rho$", "Term", "Bias", "Bias (corr.)", "Emp SD", "SE model", "SE boot", "Cov model", "Cov boot", "Cov corr.", "Cov basic"),
-          "Study 6: parametric bootstrap (30 retrained ensembles per cohort, 100 cohorts per setting). Cov corr.: bias-corrected estimate with the larger of the two SEs; Cov basic: basic bootstrap interval.",
-          "tab:s3", "tab_s3_bootstrap.tex", "lllllrrrrrrrrr")
+  longtab(b, c("wm", "family", "n", "rho", "term", "b0", "b1", "sd0", "s0", "s1", "c0", "c1", "c2", "c3"),
+          c(h2("Working", "model"), "Model", "$n$", "$\\rho$", "Term", "Bias", h2("Bias", "(corr.)"), h2("Emp", "SD"), h2("SE", "model"),
+            h2("SE", "boot"), h2("Cov", "model"), h2("Cov", "boot"), h2("Cov", "corr."), h2("Cov", "basic")),
+          "Study 6: parametric bootstrap (30 retrained ensembles per cohort, 100 cohorts per setting). Working model: correct (linear outcome model of Study 1) or misspecified (nonlinear setting of Study 5); Model: type of outcome. Cov corr.: bias-corrected estimate with the larger of the two SEs; Cov basic: basic bootstrap interval.",
+          "tab:s3", "tab_s3_bootstrap.tex", "lllllrrrrrrrrr", pre = "\\setlength{\\tabcolsep}{2.5pt}")
 }
 
 tab_s4 <- function() {
@@ -190,10 +215,12 @@ tab_s5 <- function() {
   s <- d[, .(diff = median(est - glm), se_ratio = median(se / glm_se, na.rm = TRUE),
              inside = mean(abs(est - glm) <= 1.96 * se, na.rm = TRUE)), by = .(cohort, method, term)]
   s <- s[method %in% c("TreeIPF", "Unif-rootn", "Naive-Unif", "Marg-IPF")]
-  setorder(s, cohort, term, method)
+  ord <- c(names(phys_lab), names(pima_lab))
+  s[, o := match(term, ord)]; setorder(s, cohort, o, method)
+  s[, term := ifelse(cohort == "Pima", lab_or_code(term, pima_lab), lab_or_code(term, phys_lab))]
   s[, `:=`(d = neg(f3(diff)), r = f3(se_ratio, 2), i = f3(inside, 2))]
   longtab(s, c("cohort", "term", "method", "d", "r", "i"),
-          c("Data", "Predictor", "Method", "Median difference", "Median SE ratio", "Share inside"),
+          c("Data", "Predictor", "Method", h2("Median", "difference"), h2("Median", "SE ratio"), h2("Share", "inside")),
           "Clinical audits over 50 seeds: median difference from the full-data logistic coefficient, median ratio of SEs, and share of seeds in which the full-data estimate lies inside the method's 95\\% interval.",
           "tab:s5", "tab_s5_clinical.tex", "lllrrr")
 }
@@ -205,7 +232,8 @@ tab_s6 <- function() {
   s <- d[, .(n = n[1], mean_diff = mean(diff), med_ratio = median(ratio), inside = sum(inside), shrunk = sum(abs(ipf_est) < abs(glm_est))),
          by = .(rank_id, country_code)][order(rank_id)]
   s[, `:=`(md = neg(f3(mean_diff)), mr = f3(med_ratio, 2), ins = paste0(inside, "/8"), shr = paste0(shrunk, "/8"))]
-  longtab(s, c("country_code", "n", "md", "mr", "ins", "shr"),
+  s[, country := lab_or_code(country_code, ist_country)]
+  longtab(s, c("country", "n", "md", "mr", "ins", "shr"),
           c("Country", "$n$", "Mean difference", "Median SE ratio", "Inside CI", "Closer to 0"),
           "International Stroke Trial, country level: TreeIPF from each country's ensemble against the same country's full-data regression (8 predictors).",
           "tab:s6", "tab_s6_ist_country.tex", "lrrrrr")
@@ -216,11 +244,22 @@ tab_s7 <- function() {
   ma <- rd("ist_meta_analysis.csv"); mr <- rd("ist_meta_regression.csv"); if (is.null(ma)) return(invisible())
   d <- ma[grepl("Hybrid|Classical", strategy)]
   d[, `:=`(o = sprintf("%s (%s, %s)", f3(OR, 2), f3(OR_lb, 2), f3(OR_ub, 2)), i = f3(I2, 0), w = f3(ml_weight, 0))]
-  setorder(d, term, strategy)
-  longtab(d, c("term", "strategy", "o", "i", "w"), c("Predictor", "Analysis", "OR (95\\% CI)", "$I^2$", "Weight of ML countries (\\%)"),
-          "International Stroke Trial: hybrid analyses (six countries from regressions, six from ensembles, both splits) and analyses of six regression countries only.",
-          "tab:s7", "tab_s7_hybrid.tex", "lllrr")
+  d[, k := match(term, names(ist_lab))]; setorder(d, k, strategy)
+  d[, ana := sub("^Hybrid \\((even|odd) ML\\)", "Hybrid (\\1-ranked from ensembles)", strategy)]
+  d[, ana := sub("^Classical only \\(6 (even|odd)\\)", "Regression countries only (6 \\1-ranked)", ana)]
+  d[, ana := paste0("\\quad ", ana)]
+  # one heading row per predictor (marked here, turned into a \multicolumn row below)
+  hd <- unique(d[, .(k, term)])[, .(k, ana = paste0("@@GROUP@@", lab_or_code(term, ist_lab)), o = "", i = "", w = "", first = TRUE)]
+  d <- rbind(hd, d[, .(k, ana, o, i, w, first = FALSE)])
+  d[, fo := as.integer(!first)]; setorder(d, k, fo)   # stable: keeps the analysis order
+  longtab(d, c("ana", "o", "i", "w"), c("Predictor and analysis", "OR (95\\% CI)", "$I^2$", h2("Weight of ensemble", "countries (\\%)")),
+          "International Stroke Trial: hybrid analyses (six countries from regressions, six from ensembles, both splits) and analyses of six regression countries only. Countries are ranked by size; even-ranked and odd-ranked: the six countries with even or odd rank.",
+          "tab:s7", "tab_s7_hybrid.tex", "lrrr")
+  L <- readLines(file.path(tab_dir, "tab_s7_hybrid.tex"))
+  L <- sub("^@@GROUP@@(.*?) & .*$", "\\\\multicolumn{4}{l}{\\\\textit{\\1}} \\\\\\\\", L, perl = TRUE)
+  write_tab(L, "tab_s7_hybrid.tex")
   if (!is.null(mr)) {
+    mr[, term := lab_or_code(term, ist_lab)]
     mr[, `:=`(sh = neg(f3(ml_shift)), se = f3(ml_shift_se), pp = formatC(p, format = "g", digits = 2))]
     L <- readLines(file.path(tab_dir, "tab_s7_hybrid.tex"))
     tmp <- "tmp2.tex"
@@ -262,8 +301,15 @@ tab_checks <- function() {
   if (is.null(g)) return(invisible())
   g[, family := fam_lab[family]]; setorder(g, family, rho, term)
   g[, `:=`(a = f3(grid_sd), b = f3(mean_se), c = f3(ratio, 2))]
+  # Monte Carlo SE of the ratio: SD over cohorts of the per-cohort ratio / sqrt(cohorts)
+  raw <- rd("checks_sim_raw.csv"); mc_txt <- ""
+  if (!is.null(raw)) {
+    gr <- raw[check == "grid" & term != "(Intercept)", .(r = sd(est) / mean(se)), by = .(family, rho, rep, term)]
+    gr <- gr[, .(mcse = sd(r) / sqrt(.N), R = .N), by = .(family, rho, term)]
+    mc_txt <- sprintf(" Monte Carlo SE of the ratio (over the %d cohorts): at most %s.", min(gr$R), f3(max(gr$mcse), 3))
+  }
   longtab(g, c("family", "rho", "term", "a", "b", "c"), c("Model", "$\\rho$", "Term", "SD over 10 grids", "Mean SE", "Ratio"),
-          "Grid Monte Carlo error: SD of the estimate over ten grids for the same file, against the model-based SE (50 cohorts per setting, $n=1500$).",
+          paste0("Grid Monte Carlo error: SD of the estimate over ten grids for the same file, against the model-based SE (50 cohorts per setting, $n=1500$).", mc_txt),
           "tab:checks1", "tab_checks.tex", "llrrrr")
   L <- readLines(file.path(tab_dir, "tab_checks.tex"))
   s2[, `:=`(a = f3(sigma2_ratio, 3), b = f3(sigma2_alt_ratio, 3), c = f3(rec_sd_x1, 3), d = f3(rec_sd_x3, 3))]
@@ -273,6 +319,8 @@ tab_checks <- function() {
   L <- c(L, readLines(file.path(tab_dir, "tmp3.tex")))
   ph <- dcast(ph[term != "(Intercept)"], term + emp_sd ~ pad, value.var = "rec_sd")
   setnames(ph, c("term", "emp_sd", "p10", "p25", "p50"))
+  ph[, k := match(term, names(phys_lab))]; setorder(ph, k)
+  ph[, term := lab_or_code(term, phys_lab)]
   ph[, `:=`(e = f3(emp_sd, 2), a = f3(p10, 2), b = f3(p25, 2), c = f3(p50, 2))]
   longtab(ph, c("term", "e", "a", "b", "c"), c("Predictor", "True SD", "Pad 0.10", "Pad 0.25", "Pad 0.50"),
           "PhysioNet: rebuilt SDs for three pad widths (the slopes were identical).", "tab:checks3", "tmp3.tex", "lrrrr")
@@ -286,7 +334,8 @@ tab_s8 <- function() {
   t1[, `:=`(a = neg(pct(rel_bias, 1)), b = neg(pct(ens_rel, 1)), c = f3(coverage, 2), d = f3(B, 0))]
   longtab(t1, c("family", "arm", "term", "d", "b", "a", "c"),
           c("Model", "Tuning", "Term", "Trees", "Ensemble part (\\%)", "TreeIPF bias (\\%)", "Cover"),
-          "Study 8: two other tunings of the shared ensemble (100 cohorts, $n=1500$, $\\rho=0.4$). Fast: learning rate 0.3, 100 trees, depth 6, minimum leaf 5. Slow: learning rate 0.02, up to 400 trees by cross-validation.",
+          sprintf("Study 8: two other tunings of the shared ensemble (100 cohorts, $n=1500$, $\\rho=0.4$). Fast: learning rate 0.3, 100 trees, depth 6, minimum leaf 5. Slow: learning rate 0.02, up to 400 trees by cross-validation. Monte Carlo SE of the coverage (100 cohorts): %s at 0.90, at most %s (coverage %s).",
+                  f3(mc_prop(0.9, 100), 2), f3(max(mc_prop(t1$coverage, 100)), 2), f3(t1$coverage[which.max(mc_prop(t1$coverage, 100))], 2)),
           "tab:s8a", "tab_s8_hyper.tex", "lllrrrr")
   L <- readLines(file.path(tab_dir, "tab_s8_hyper.tex"))
   t2 <- t2[term != "X5"]
@@ -294,7 +343,9 @@ tab_s8 <- function() {
   t2[, `:=`(a = neg(pct(rel_bias, 1)), b = neg(pct(rel_bias_bc, 1)), c = f3(cov_model, 2), d = f3(cov_bc, 2))]
   longtab(t2, c("arm", "term", "a", "b", "c", "d"),
           c("Hyperparameters used", "Term", "Bias (\\%)", "Corrected bias (\\%)", "Cover", "Cover, corrected"),
-          "Study 8: bootstrap correction with wrong hyperparameters (logistic outcome, 50 cohorts, 20 refits).",
+          sprintf("Study 8: bootstrap correction with wrong hyperparameters (logistic outcome, 50 cohorts, 20 refits). Monte Carlo SE of the coverages (50 cohorts): %s at 0.90, at most %s (coverage %s).",
+                  f3(mc_prop(0.9, 50), 2), f3(max(mc_prop(c(t2$cov_model, t2$cov_bc), 50)), 2),
+                  f3(c(t2$cov_model, t2$cov_bc)[which.max(mc_prop(c(t2$cov_model, t2$cov_bc), 50))], 2)),
           "tab:s8b", "tmp4.tex", "llrrrr")
   write_tab(c(L, readLines(file.path(tab_dir, "tmp4.tex"))), "tab_s8_hyper.tex"); file.remove(file.path(tab_dir, "tmp4.tex"))
 }
@@ -323,7 +374,7 @@ tab_s9 <- function() {
            c5 = as.character(npi), c6 = f3(spi, 2))]
   longtab(d, c("b", "c1", "c2", "c3", "c4", "c5", "c6"),
           c("Co-split mass", "Sim.\\ cohorts", "Share rebuilt", "PhysioNet pairs", "Share rebuilt", "Pima pairs", "Share rebuilt"),
-          sprintf("Pair diagnostic: share of the true correlation that \\TreeIPF{} rebuilt, by the co-split mass of the pair (share of training mass whose path splits on both predictors, averaged over trees). Simulation: Studies 1 ($\\rho=0.4, 0.7$) and 2 (depth 1--5), mean over cohorts (correlation between co-split mass and share rebuilt %.2f). Clinical: pairs with true $|r|\\ge0.1$ over 50 runs, median.", cor(ps$cos_mass, ps$share)),
+          sprintf("Pair diagnostic: share of the true correlation that \\TreeIPF{} rebuilt, by the co-split mass of the pair (share of training mass whose path splits on both predictors, averaged over trees). Simulation: Studies 1 ($\\rho=0.4$, 0.7) and 2 (depth 1, 2, 3 and 5), 100 cohorts per setting, mean over cohorts (correlation between co-split mass and share rebuilt %.2f). Clinical: pairs with true $|r|\\ge0.1$ over 50 runs, median.", cor(ps$cos_mass, ps$share)),
           "tab:pairs", "tab_s9_revision.tex", "lrrrrrr")
   L <- readLines(file.path(tab_dir, "tab_s9_revision.tex"))
 
@@ -331,8 +382,21 @@ tab_s9 <- function() {
   g[, family := fam_lab[family]]; setorder(g, family, M)
   g[, `:=`(m = format(M, big.mark = ","), a = neg(pct(bias, 1)), c = f3(r, 2), s = f3(secs, 1))]
   g[duplicated(family), family := ""]
+  # Monte Carlo SE of each row (two rho values x 25 cohorts): per-cohort means over the four
+  # slopes, SE of the mean within each rho, combined for the average of the two rho values
+  gr <- rd("checks_grid_size_raw.csv"); mc_txt <- ""
+  if (!is.null(gr)) {
+    cc <- gr[term != "(Intercept)", .(est = mean(est), se = mean(se), gsd = sd(est), target = target[1]),
+             by = .(family, rho, rep, M, term)]
+    cc <- cc[, .(rb = mean(((est - target) / target)[term %in% c("X1", "X2", "X3", "X4")]), r = mean(gsd / se)),
+             by = .(family, rho, rep, M)]
+    cc <- cc[, .(vb = var(rb) / .N, vr = var(r) / .N, R = .N), by = .(family, rho, M)]
+    cc <- cc[, .(mb = sqrt(sum(vb)) / .N, mr = sqrt(sum(vr)) / .N, R = sum(R)), by = .(family, M)]
+    mc_txt <- sprintf(" Monte Carlo SE over the %d cohorts per row: at most %s percentage points for the bias and %s for the grid SD / SE; the rows use the same cohorts, so differences between rows are estimated more precisely.",
+                      min(cc$R), pct(max(cc$mb), 1), f3(max(cc$mr), 2))
+  }
   longtab(g, c("family", "m", "a", "c", "s"), c("Model", "$M$", "Bias (\\%)", "Grid SD / SE", "Seconds"),
-          "Grid size in simulation (Study 1, $n=1500$, $\\rho=0$ and 0.7, 25 cohorts, three grids each): mean relative bias of the non-null slopes, SD of the estimate across grids divided by the model-based SE (mean over slopes), and time per fit.",
+          paste0("Grid size in simulation (Study 1, $n=1500$, $\\rho=0$ and 0.7, 25 cohorts each, three grids per cohort): mean relative bias of the non-null slopes, SD of the estimate across grids divided by the model-based SE (mean over slopes), and time per fit.", mc_txt),
           "tab:gridM", "tmp5.tex", "lrrrr")
   L <- c(L, readLines(file.path(tab_dir, "tmp5.tex")))
   gp <- gp[term != "(Intercept)", .(r = sd(est) / mean(se)), by = .(M, iters, term)][, .(r = mean(r), rmax = max(r)), by = .(M, iters)]
@@ -341,7 +405,7 @@ tab_s9 <- function() {
   gq <- rbind(g0, gp, use.names = TRUE); setorder(gq, M, iters)
   gq[, `:=`(m = format(M, big.mark = ","), it = as.character(iters), a = f3(r, 2), b = f3(rmax, 2))]
   longtab(gq, c("m", "it", "a", "b"), c("$M$", "SMART updates", "Grid SD / SE (mean)", "Largest"),
-          "Grid size in PhysioNet ($n=11{,}589$, ten predictors, one ensemble): SD of the estimate across grids divided by the model-based SE (20 grids at $M=5{,}000$ and $20{,}000$, five grids otherwise).",
+          "Grid size in PhysioNet ($n=11{,}607$, ten predictors, one boosted ensemble): SD of the estimate across grids divided by the model-based SE (20 grids at $M=5{,}000$ and $20{,}000$, five grids otherwise). This check used a trimming budget of $\\alpha=0.02$.",
           "tab:gridP", "tmp5.tex", "rrrr")
   L <- c(L, readLines(file.path(tab_dir, "tmp5.tex")))
 
@@ -351,10 +415,10 @@ tab_s9 <- function() {
   b[, i := ifelse(B == max(B), "--", pct(se_rel_dev_median))]
   b[, j := ifelse(B == max(B), "--", f3(bias_dev_over_se_median, 2))]
   longtab(b, c("B", "a", "c", "e", "f", "g", "h", "i", "j"),
-          c("$B^{\\ast}$", "Bias cut, lin.\\ (\\%)", "Bias cut, nonlin.\\ (\\%)", "Cover", "Lowest cover", "Percentile cover",
-            "RMSE ratio", "SE change (\\%)", "Bias change / SE"),
-          "Study 6 with $B^{\\ast}=30$, 50, 100 and 200 bootstrap draws (the first $B^{\\ast}$ draws of one run of 200; the first 30 equal the run reported in the paper). Medians over the ten settings and four non-null slopes: reduction of the absolute bias, coverage of the corrected interval, its lowest value, coverage of the basic percentile interval and RMSE ratio (linear working model). Last two columns: median distance of the per-cohort bootstrap SE (relative) and bias correction (in units of the model-based SE) from their values at $B^{\\ast}=200$.",
-          "tab:bootB", "tmp5.tex", "rrrrrrrrr")
+          c("$B^{\\ast}$", h2("Bias cut,", "correct model (\\%)"), h2("Bias cut,", "misspecified (\\%)"), "Cover", h2("Lowest", "cover"),
+            h2("Percentile", "cover"), h2("RMSE", "ratio"), h2("SE change", "(\\%)"), h2("Bias change", "/ SE")),
+          "Study 6 with $B^{\\ast}=30$, 50, 100 and 200 bootstrap draws (the first $B^{\\ast}$ draws of one run of 200; the first 30 equal the run reported in the paper). Medians over the ten settings and four non-null slopes: reduction of the absolute bias with a correct and with a misspecified working model, coverage of the corrected interval, its lowest value, coverage of the basic percentile interval and RMSE ratio (correct working model). Last two columns: median distance of the per-cohort bootstrap SE (relative) and bias correction (in units of the model-based SE) from their values at $B^{\\ast}=200$.",
+          "tab:bootB", "tmp5.tex", "rrrrrrrrr", pre = "\\setlength{\\tabcolsep}{4pt}")
   L <- c(L, readLines(file.path(tab_dir, "tmp5.tex"))); file.remove(file.path(tab_dir, "tmp5.tex"))
   write_tab(L, "tab_s9_revision.tex")
 }

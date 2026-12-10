@@ -50,7 +50,7 @@ load_physionet <- function() {
 
 AUDIT <- list(
   Pima = list(B_max = 150L, lr = 0.05, minbucket = 10L, M = 5000L, alpha = 0.05),
-  PhysioNet = list(B_max = 160L, lr = 0.06, minbucket = 20L, M = 5000L, alpha = 0.02)
+  PhysioNet = list(B_max = 160L, lr = 0.06, minbucket = 20L, M = 5000L, alpha = 0.05)
 )
 
 # ------------------------------------------------------------------------------
@@ -253,8 +253,8 @@ if (sys.nframe() == 0L) {
   dir.create(dirname(xp), showWarnings = FALSE, recursive = TRUE)
   xgb.save(bst, xp)
   fx <- read_xgb_json(xp, subsample = 0.8)
-  set.seed(4243L); tx <- tree_ipf(fx, M = 5000L, alpha = 0.02)
-  set.seed(4243L); tc <- tree_ipf(fx, M = 5000L, alpha = 0.02, cover_mode = "count")
+  set.seed(4243L); tx <- tree_ipf(fx, M = 5000L, alpha = 0.05)
+  set.seed(4243L); tc <- tree_ipf(fx, M = 5000L, alpha = 0.05, cover_mode = "count")
   fwrite(data.table(term = names(gl$est), glm = gl$est, glm_se = gl$se,
                     xgb_ipf = tx$est, xgb_se = tx$se, xgb_count = tc$est, xgb_count_se = tc$se,
                     n_hat = fx$n_hat, rounds = best),

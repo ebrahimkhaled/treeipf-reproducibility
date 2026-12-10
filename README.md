@@ -28,6 +28,7 @@ code/
   16b_interaction_depth.R    average interaction depth of the model, against the co-split mass
   17_grid_size_check.R, 17b_grid_physionet_followup.R   grid size M and the variance across grids
   18_rho09_summary.R         Study 1 at rho = 0.9 next to rho = 0.7
+  19_physionet_ten_grids.R   PhysioNet audit and XGBoost file on ten grids (replaces the single-grid PhysioNet rows)
 data/       analysis files, sources, licences and exclusion counts (see data/DATA_README.md)
 results/    summary CSV files; replicates.zip holds every simulation replicate and clinical run
 figures/    figure PDFs
@@ -41,6 +42,7 @@ R 4.4 with `rpart`, `data.table`, `Matrix`, `metafor`, `arrow`, `xgboost` (3.x),
 python code/prepare_data.py <folder with the raw IST and PhysioNet files>
 Rscript code/01_run_simulations.R 1,2,3,4,5 8
 Rscript code/02_run_clinical_studies.R 8
+Rscript code/19_physionet_ten_grids.R 8
 Rscript code/09_privacy_leakage.R 8
 Rscript code/08_real_libraries.R 8
 Rscript code/07_run_bootstrap.R 8 30 100
