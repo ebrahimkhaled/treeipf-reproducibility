@@ -221,7 +221,7 @@ tab_s5 <- function() {
   s[, `:=`(d = neg(f3(diff)), r = f3(se_ratio, 2), i = f3(inside, 2))]
   longtab(s, c("cohort", "term", "method", "d", "r", "i"),
           c("Data", "Predictor", "Method", h2("Median", "difference"), h2("Median", "SE ratio"), h2("Share", "inside")),
-          "Clinical audits over 50 seeds: median difference from the full-data logistic coefficient, median ratio of SEs, and share of seeds in which the full-data estimate lies inside the method's 95\\% interval.",
+          "Clinical audits over 50 seeds: median difference from the full-data logistic coefficient, median ratio of SEs, and share of seeds in which the full-data estimate lies inside the method's 95\\% interval. PhysioNet: ten grids per run (estimates averaged; the SE includes the variance across grids).",
           "tab:s5", "tab_s5_clinical.tex", "lllrrr")
 }
 
@@ -323,7 +323,7 @@ tab_checks <- function() {
   ph[, term := lab_or_code(term, phys_lab)]
   ph[, `:=`(e = f3(emp_sd, 2), a = f3(p10, 2), b = f3(p25, 2), c = f3(p50, 2))]
   longtab(ph, c("term", "e", "a", "b", "c"), c("Predictor", "True SD", "Pad 0.10", "Pad 0.25", "Pad 0.50"),
-          "PhysioNet: rebuilt SDs for three pad widths (the slopes were identical).", "tab:checks3", "tmp3.tex", "lrrrr")
+          "PhysioNet: rebuilt SDs for three pad widths (the slopes were identical; trimming budget $\\alpha=0.02$).", "tab:checks3", "tmp3.tex", "lrrrr")
   L <- c(L, readLines(file.path(tab_dir, "tmp3.tex"))); file.remove(file.path(tab_dir, "tmp3.tex"))
   write_tab(L, "tab_checks.tex")
 }
