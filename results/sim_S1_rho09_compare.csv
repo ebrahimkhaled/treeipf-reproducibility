@@ -1,0 +1,241 @@
+family,n,rho,method,term,R,n_na,rel_bias,se_sd,coverage,reject
+binomial,600,0.7,A:marginal|trim|rootn,X1,200,0,-40,0.86,0.2,0.97
+binomial,600,0.9,A:marginal|trim|rootn,X1,200,0,-69,0.93,0,0.505
+binomial,1500,0.7,A:marginal|trim|rootn,X1,200,0,-27,0.79,0.18,1
+binomial,1500,0.9,A:marginal|trim|rootn,X1,200,0,-55,0.6,0,0.965
+binomial,600,0.7,A:uniform|full|grid,X1,200,0,-50,0.33,0,1
+binomial,600,0.9,A:uniform|full|grid,X1,200,0,-73,0.34,0,0.935
+binomial,1500,0.7,A:uniform|full|grid,X1,200,0,-36,0.44,0.01,1
+binomial,1500,0.9,A:uniform|full|grid,X1,200,0,-60,0.35,0,0.995
+binomial,600,0.7,Ensemble on true X,X1,200,0,-33,,,
+binomial,600,0.9,Ensemble on true X,X1,200,0,-62,,,
+binomial,1500,0.7,Ensemble on true X,X1,200,0,-20,,,
+binomial,1500,0.9,Ensemble on true X,X1,200,0,-48,,,
+binomial,600,0.7,Oracle,X1,200,0,1,0.94,0.94,1
+binomial,600,0.9,Oracle,X1,200,0,0,0.97,0.92,0.99
+binomial,1500,0.7,Oracle,X1,200,0,1,0.97,0.96,1
+binomial,1500,0.9,Oracle,X1,200,0,0,0.95,0.92,1
+binomial,600,0.7,Oracle-interior,X1,200,0,0,0.96,0.94,0.995
+binomial,600,0.9,Oracle-interior,X1,200,0,-1,0.96,0.94,0.88
+binomial,1500,0.7,Oracle-interior,X1,200,0,-1,0.97,0.96,1
+binomial,1500,0.9,Oracle-interior,X1,200,0,-2,0.97,0.94,1
+binomial,600,0.7,TreeIPF,X1,200,0,-41,0.96,0.26,0.96
+binomial,600,0.9,TreeIPF,X1,200,0,-72,1.18,0.03,0.28
+binomial,1500,0.7,TreeIPF,X1,200,0,-27,0.93,0.28,1
+binomial,1500,0.9,TreeIPF,X1,200,0,-59,0.82,0.03,0.935
+binomial,600,0.7,A:marginal|trim|rootn,X2,200,0,-49,0.94,0.24,0.81
+binomial,600,0.9,A:marginal|trim|rootn,X2,200,0,-82,1.29,0.01,0.11
+binomial,1500,0.7,A:marginal|trim|rootn,X2,200,0,-33,0.83,0.18,1
+binomial,1500,0.9,A:marginal|trim|rootn,X2,200,0,-67,0.65,0.01,0.715
+binomial,600,0.7,A:uniform|full|grid,X2,200,0,-56,0.37,0,0.995
+binomial,600,0.9,A:uniform|full|grid,X2,200,0,-85,0.46,0,0.555
+binomial,1500,0.7,A:uniform|full|grid,X2,200,0,-42,0.47,0.01,1
+binomial,1500,0.9,A:uniform|full|grid,X2,200,0,-71,0.4,0,0.895
+binomial,600,0.7,Ensemble on true X,X2,200,0,-40,,,
+binomial,600,0.9,Ensemble on true X,X2,200,0,-73,,,
+binomial,1500,0.7,Ensemble on true X,X2,200,0,-25,,,
+binomial,1500,0.9,Ensemble on true X,X2,200,0,-58,,,
+binomial,600,0.7,Oracle,X2,200,0,1,0.96,0.94,1
+binomial,600,0.9,Oracle,X2,200,0,1,0.99,0.96,0.935
+binomial,1500,0.7,Oracle,X2,200,0,0,0.97,0.93,1
+binomial,1500,0.9,Oracle,X2,200,0,1,0.96,0.92,1
+binomial,600,0.7,Oracle-interior,X2,200,0,0,0.93,0.92,0.955
+binomial,600,0.9,Oracle-interior,X2,200,0,-2,0.93,0.94,0.705
+binomial,1500,0.7,Oracle-interior,X2,200,0,-2,0.96,0.94,1
+binomial,1500,0.9,Oracle-interior,X2,200,0,-2,0.93,0.92,0.985
+binomial,600,0.7,TreeIPF,X2,200,0,-50,1.03,0.31,0.67
+binomial,600,0.9,TreeIPF,X2,200,0,-87,1.65,0.03,0.02
+binomial,1500,0.7,TreeIPF,X2,200,0,-33,0.96,0.27,0.995
+binomial,1500,0.9,TreeIPF,X2,200,0,-73,0.9,0.02,0.345
+binomial,600,0.7,A:marginal|trim|rootn,X3,200,0,-19,1.16,0.9,0.965
+binomial,600,0.9,A:marginal|trim|rootn,X3,200,0,-24,1.11,0.84,0.895
+binomial,1500,0.7,A:marginal|trim|rootn,X3,200,0,-11,1.06,0.88,1
+binomial,1500,0.9,A:marginal|trim|rootn,X3,200,0,-14,0.99,0.84,1
+binomial,600,0.7,A:uniform|full|grid,X3,200,0,-29,0.39,0.2,1
+binomial,600,0.9,A:uniform|full|grid,X3,200,0,-33,0.38,0.16,1
+binomial,1500,0.7,A:uniform|full|grid,X3,200,0,-17,0.58,0.33,1
+binomial,1500,0.9,A:uniform|full|grid,X3,200,0,-19,0.48,0.3,1
+binomial,600,0.7,Ensemble on true X,X3,200,0,-17,,,
+binomial,600,0.9,Ensemble on true X,X3,200,0,-23,,,
+binomial,1500,0.7,Ensemble on true X,X3,200,0,-10,,,
+binomial,1500,0.9,Ensemble on true X,X3,200,0,-12,,,
+binomial,600,0.7,Oracle,X3,200,0,2,1.01,0.96,1
+binomial,600,0.9,Oracle,X3,200,0,2,0.97,0.94,1
+binomial,1500,0.7,Oracle,X3,200,0,1,0.93,0.94,1
+binomial,1500,0.9,Oracle,X3,200,0,0,1,0.95,1
+binomial,600,0.7,Oracle-interior,X3,200,0,-1,0.92,0.93,0.98
+binomial,600,0.9,Oracle-interior,X3,200,0,-3,0.94,0.94,0.94
+binomial,1500,0.7,Oracle-interior,X3,200,0,-4,0.93,0.92,1
+binomial,1500,0.9,Oracle-interior,X3,200,0,-4,0.95,0.92,1
+binomial,600,0.7,TreeIPF,X3,200,0,-17,1.14,0.92,0.955
+binomial,600,0.9,TreeIPF,X3,200,0,-23,1.1,0.88,0.905
+binomial,1500,0.7,TreeIPF,X3,200,0,-10,1.05,0.88,1
+binomial,1500,0.9,TreeIPF,X3,200,0,-13,0.98,0.84,1
+binomial,600,0.7,A:marginal|trim|rootn,X4,200,0,-44,1.11,0.6,0.565
+binomial,600,0.9,A:marginal|trim|rootn,X4,200,0,-43,1.07,0.65,0.58
+binomial,1500,0.7,A:marginal|trim|rootn,X4,200,0,-26,1.01,0.64,1
+binomial,1500,0.9,A:marginal|trim|rootn,X4,200,0,-25,0.96,0.67,1
+binomial,600,0.7,A:uniform|full|grid,X4,200,0,-54,0.59,0.07,0.895
+binomial,600,0.9,A:uniform|full|grid,X4,200,0,-55,0.53,0.07,0.875
+binomial,1500,0.7,A:uniform|full|grid,X4,200,0,-35,0.71,0.26,0.995
+binomial,1500,0.9,A:uniform|full|grid,X4,200,0,-35,0.68,0.23,1
+binomial,600,0.7,Ensemble on true X,X4,200,0,-41,,,
+binomial,600,0.9,Ensemble on true X,X4,200,0,-40,,,
+binomial,1500,0.7,Ensemble on true X,X4,200,0,-24,,,
+binomial,1500,0.9,Ensemble on true X,X4,200,0,-23,,,
+binomial,600,0.7,Oracle,X4,200,0,-4,0.98,0.95,0.995
+binomial,600,0.9,Oracle,X4,200,0,0,0.95,0.94,0.985
+binomial,1500,0.7,Oracle,X4,200,0,0,0.91,0.92,1
+binomial,1500,0.9,Oracle,X4,200,0,0,0.94,0.94,1
+binomial,600,0.7,Oracle-interior,X4,200,0,-4,0.93,0.93,0.91
+binomial,600,0.9,Oracle-interior,X4,200,0,1,1.01,0.93,0.915
+binomial,1500,0.7,Oracle-interior,X4,200,0,-1,0.91,0.94,1
+binomial,1500,0.9,Oracle-interior,X4,200,0,0,0.97,0.94,1
+binomial,600,0.7,TreeIPF,X4,200,0,-44,1.07,0.56,0.585
+binomial,600,0.9,TreeIPF,X4,200,0,-42,1.04,0.68,0.585
+binomial,1500,0.7,TreeIPF,X4,200,0,-25,0.99,0.67,1
+binomial,1500,0.9,TreeIPF,X4,200,0,-25,0.93,0.64,1
+binomial,600,0.7,A:marginal|trim|rootn,X5,200,0,,1.73,1,0.005
+binomial,600,0.9,A:marginal|trim|rootn,X5,200,0,,1.81,1,0.005
+binomial,1500,0.7,A:marginal|trim|rootn,X5,200,0,,1.63,1,0
+binomial,1500,0.9,A:marginal|trim|rootn,X5,200,0,,1.61,1,0
+binomial,600,0.7,A:uniform|full|grid,X5,200,0,,0.54,0.72,0.285
+binomial,600,0.9,A:uniform|full|grid,X5,200,0,,0.6,0.76,0.24
+binomial,1500,0.7,A:uniform|full|grid,X5,200,0,,0.82,0.88,0.125
+binomial,1500,0.9,A:uniform|full|grid,X5,200,0,,0.76,0.87,0.13
+binomial,600,0.7,Ensemble on true X,X5,200,0,,,,
+binomial,600,0.9,Ensemble on true X,X5,200,0,,,,
+binomial,1500,0.7,Ensemble on true X,X5,200,0,,,,
+binomial,1500,0.9,Ensemble on true X,X5,200,0,,,,
+binomial,600,0.7,Oracle,X5,200,0,,0.97,0.95,0.05
+binomial,600,0.9,Oracle,X5,200,0,,0.92,0.94,0.06
+binomial,1500,0.7,Oracle,X5,200,0,,1.07,0.96,0.045
+binomial,1500,0.9,Oracle,X5,200,0,,1.01,0.94,0.065
+binomial,600,0.7,Oracle-interior,X5,200,0,,0.89,0.92,0.085
+binomial,600,0.9,Oracle-interior,X5,200,0,,0.83,0.92,0.08
+binomial,1500,0.7,Oracle-interior,X5,200,0,,0.9,0.94,0.06
+binomial,1500,0.9,Oracle-interior,X5,200,0,,0.92,0.91,0.09
+binomial,600,0.7,TreeIPF,X5,200,0,,1.7,0.99,0.01
+binomial,600,0.9,TreeIPF,X5,200,0,,1.84,1,0.005
+binomial,1500,0.7,TreeIPF,X5,200,0,,1.54,1,0.005
+binomial,1500,0.9,TreeIPF,X5,200,0,,1.55,1,0.005
+gaussian,600,0.7,A:marginal|trim|rootn,X1,200,0,-20,0.6,0.2,1
+gaussian,600,0.9,A:marginal|trim|rootn,X1,200,0,-47,0.54,0,0.995
+gaussian,1500,0.7,A:marginal|trim|rootn,X1,200,0,-14,0.56,0.08,1
+gaussian,1500,0.9,A:marginal|trim|rootn,X1,200,0,-33,0.39,0,1
+gaussian,600,0.7,A:uniform|full|grid,X1,200,0,-27,0.06,0,1
+gaussian,600,0.9,A:uniform|full|grid,X1,200,0,-52,0.05,0,1
+gaussian,1500,0.7,A:uniform|full|grid,X1,200,0,-22,0.08,0,1
+gaussian,1500,0.9,A:uniform|full|grid,X1,200,0,-41,0.05,0,1
+gaussian,600,0.7,Ensemble on true X,X1,200,0,-12,,,
+gaussian,600,0.9,Ensemble on true X,X1,200,0,-37,,,
+gaussian,1500,0.7,Ensemble on true X,X1,200,0,-8,,,
+gaussian,1500,0.9,Ensemble on true X,X1,200,0,-23,,,
+gaussian,600,0.7,Oracle,X1,200,0,0,1,0.96,1
+gaussian,600,0.9,Oracle,X1,200,0,0,0.98,0.96,1
+gaussian,1500,0.7,Oracle,X1,200,0,-1,1.03,0.94,1
+gaussian,1500,0.9,Oracle,X1,200,0,0,1.02,0.96,1
+gaussian,600,0.7,Oracle-interior,X1,200,0,-2,0.98,0.94,1
+gaussian,600,0.9,Oracle-interior,X1,200,0,-1,0.94,0.95,1
+gaussian,1500,0.7,Oracle-interior,X1,200,0,-2,0.98,0.9,1
+gaussian,1500,0.9,Oracle-interior,X1,200,0,-2,0.99,0.94,1
+gaussian,600,0.7,TreeIPF,X1,200,0,-20,0.9,0.38,1
+gaussian,600,0.9,TreeIPF,X1,200,0,-51,0.85,0.01,0.995
+gaussian,1500,0.7,TreeIPF,X1,200,0,-13,0.95,0.3,1
+gaussian,1500,0.9,TreeIPF,X1,200,0,-34,0.73,0.04,1
+gaussian,600,0.7,A:marginal|trim|rootn,X2,200,0,-25,0.64,0.2,1
+gaussian,600,0.9,A:marginal|trim|rootn,X2,200,0,-61,0.59,0,0.845
+gaussian,1500,0.7,A:marginal|trim|rootn,X2,200,0,-19,0.59,0.07,1
+gaussian,1500,0.9,A:marginal|trim|rootn,X2,200,0,-45,0.4,0,1
+gaussian,600,0.7,A:uniform|full|grid,X2,200,0,-36,0.07,0,1
+gaussian,600,0.9,A:uniform|full|grid,X2,200,0,-68,0.05,0,0.995
+gaussian,1500,0.7,A:uniform|full|grid,X2,200,0,-29,0.09,0,1
+gaussian,1500,0.9,A:uniform|full|grid,X2,200,0,-53,0.06,0,1
+gaussian,600,0.7,Ensemble on true X,X2,200,0,-15,,,
+gaussian,600,0.9,Ensemble on true X,X2,200,0,-48,,,
+gaussian,1500,0.7,Ensemble on true X,X2,200,0,-10,,,
+gaussian,1500,0.9,Ensemble on true X,X2,200,0,-32,,,
+gaussian,600,0.7,Oracle,X2,200,0,0,1.02,0.94,1
+gaussian,600,0.9,Oracle,X2,200,0,0,0.98,0.96,1
+gaussian,1500,0.7,Oracle,X2,200,0,-1,1.02,0.97,1
+gaussian,1500,0.9,Oracle,X2,200,0,-1,0.97,0.95,1
+gaussian,600,0.7,Oracle-interior,X2,200,0,-2,0.97,0.96,1
+gaussian,600,0.9,Oracle-interior,X2,200,0,-1,0.88,0.92,0.99
+gaussian,1500,0.7,Oracle-interior,X2,200,0,-2,1.01,0.95,1
+gaussian,1500,0.9,Oracle-interior,X2,200,0,-3,0.98,0.95,1
+gaussian,600,0.7,TreeIPF,X2,200,0,-26,0.94,0.44,1
+gaussian,600,0.9,TreeIPF,X2,200,0,-67,0.9,0.03,0.54
+gaussian,1500,0.7,TreeIPF,X2,200,0,-17,1.01,0.32,1
+gaussian,1500,0.9,TreeIPF,X2,200,0,-46,0.75,0.03,1
+gaussian,600,0.7,A:marginal|trim|rootn,X3,200,0,-5,0.91,0.9,1
+gaussian,600,0.9,A:marginal|trim|rootn,X3,200,0,-9,0.99,0.9,1
+gaussian,1500,0.7,A:marginal|trim|rootn,X3,200,0,0,0.79,0.87,1
+gaussian,1500,0.9,A:marginal|trim|rootn,X3,200,0,-1,0.87,0.92,1
+gaussian,600,0.7,A:uniform|full|grid,X3,200,0,-3,0.08,0.12,1
+gaussian,600,0.9,A:uniform|full|grid,X3,200,0,-7,0.07,0.08,1
+gaussian,1500,0.7,A:uniform|full|grid,X3,200,0,1,0.1,0.12,1
+gaussian,1500,0.9,A:uniform|full|grid,X3,200,0,1,0.1,0.2,1
+gaussian,600,0.7,Ensemble on true X,X3,200,0,-4,,,
+gaussian,600,0.9,Ensemble on true X,X3,200,0,-8,,,
+gaussian,1500,0.7,Ensemble on true X,X3,200,0,-1,,,
+gaussian,1500,0.9,Ensemble on true X,X3,200,0,-1,,,
+gaussian,600,0.7,Oracle,X3,200,0,0,1.07,0.96,1
+gaussian,600,0.9,Oracle,X3,200,0,-1,0.91,0.91,1
+gaussian,1500,0.7,Oracle,X3,200,0,1,0.96,0.94,1
+gaussian,1500,0.9,Oracle,X3,200,0,0,1.02,0.97,1
+gaussian,600,0.7,Oracle-interior,X3,200,0,-2,1.01,0.92,1
+gaussian,600,0.9,Oracle-interior,X3,200,0,-4,0.89,0.92,1
+gaussian,1500,0.7,Oracle-interior,X3,200,0,-1,0.97,0.96,1
+gaussian,1500,0.9,Oracle-interior,X3,200,0,-1,0.95,0.94,1
+gaussian,600,0.7,TreeIPF,X3,200,0,-5,1.12,0.96,1
+gaussian,600,0.9,TreeIPF,X3,200,0,-8,1.1,0.94,1
+gaussian,1500,0.7,TreeIPF,X3,200,0,-1,1.02,0.96,1
+gaussian,1500,0.9,TreeIPF,X3,200,0,-1,1.03,0.96,1
+gaussian,600,0.7,A:marginal|trim|rootn,X4,200,0,-24,0.85,0.66,0.99
+gaussian,600,0.9,A:marginal|trim|rootn,X4,200,0,-23,1.02,0.76,0.995
+gaussian,1500,0.7,A:marginal|trim|rootn,X4,200,0,-13,0.86,0.64,1
+gaussian,1500,0.9,A:marginal|trim|rootn,X4,200,0,-13,0.88,0.71,1
+gaussian,600,0.7,A:uniform|full|grid,X4,200,0,-27,0.12,0.07,1
+gaussian,600,0.9,A:uniform|full|grid,X4,200,0,-29,0.09,0.06,1
+gaussian,1500,0.7,A:uniform|full|grid,X4,200,0,-18,0.13,0.1,1
+gaussian,1500,0.9,A:uniform|full|grid,X4,200,0,-17,0.12,0.07,1
+gaussian,600,0.7,Ensemble on true X,X4,200,0,-18,,,
+gaussian,600,0.9,Ensemble on true X,X4,200,0,-20,,,
+gaussian,1500,0.7,Ensemble on true X,X4,200,0,-11,,,
+gaussian,1500,0.9,Ensemble on true X,X4,200,0,-11,,,
+gaussian,600,0.7,Oracle,X4,200,0,0,0.95,0.94,1
+gaussian,600,0.9,Oracle,X4,200,0,1,1.01,0.96,1
+gaussian,1500,0.7,Oracle,X4,200,0,0,1.03,0.95,1
+gaussian,1500,0.9,Oracle,X4,200,0,0,0.98,0.94,1
+gaussian,600,0.7,Oracle-interior,X4,200,0,1,0.93,0.92,1
+gaussian,600,0.9,Oracle-interior,X4,200,0,2,1.02,0.94,1
+gaussian,1500,0.7,Oracle-interior,X4,200,0,0,1.03,0.96,1
+gaussian,1500,0.9,Oracle-interior,X4,200,0,-1,0.97,0.93,1
+gaussian,600,0.7,TreeIPF,X4,200,0,-23,1.02,0.72,0.985
+gaussian,600,0.9,TreeIPF,X4,200,0,-22,1.08,0.82,0.985
+gaussian,1500,0.7,TreeIPF,X4,200,0,-13,1.06,0.79,1
+gaussian,1500,0.9,TreeIPF,X4,200,0,-12,1,0.8,1
+gaussian,600,0.7,A:marginal|trim|rootn,X5,200,0,,1.23,0.96,0.035
+gaussian,600,0.9,A:marginal|trim|rootn,X5,200,0,,1.43,0.98,0.025
+gaussian,1500,0.7,A:marginal|trim|rootn,X5,200,0,,1.08,0.96,0.04
+gaussian,1500,0.9,A:marginal|trim|rootn,X5,200,0,,1.12,0.97,0.03
+gaussian,600,0.7,A:uniform|full|grid,X5,200,0,,0.11,0.17,0.825
+gaussian,600,0.9,A:uniform|full|grid,X5,200,0,,0.1,0.16,0.835
+gaussian,1500,0.7,A:uniform|full|grid,X5,200,0,,0.15,0.22,0.785
+gaussian,1500,0.9,A:uniform|full|grid,X5,200,0,,0.13,0.22,0.785
+gaussian,600,0.7,Ensemble on true X,X5,200,0,,,,
+gaussian,600,0.9,Ensemble on true X,X5,200,0,,,,
+gaussian,1500,0.7,Ensemble on true X,X5,200,0,,,,
+gaussian,1500,0.9,Ensemble on true X,X5,200,0,,,,
+gaussian,600,0.7,Oracle,X5,200,0,,0.95,0.92,0.075
+gaussian,600,0.9,Oracle,X5,200,0,,0.97,0.94,0.06
+gaussian,1500,0.7,Oracle,X5,200,0,,1.01,0.96,0.045
+gaussian,1500,0.9,Oracle,X5,200,0,,1.03,0.94,0.06
+gaussian,600,0.7,Oracle-interior,X5,200,0,,0.91,0.92,0.075
+gaussian,600,0.9,Oracle-interior,X5,200,0,,0.9,0.94,0.065
+gaussian,1500,0.7,Oracle-interior,X5,200,0,,0.93,0.92,0.075
+gaussian,1500,0.9,Oracle-interior,X5,200,0,,0.9,0.92,0.085
+gaussian,600,0.7,TreeIPF,X5,200,0,,1.41,0.96,0.04
+gaussian,600,0.9,TreeIPF,X5,200,0,,1.56,1,0.005
+gaussian,1500,0.7,TreeIPF,X5,200,0,,1.44,0.98,0.015
+gaussian,1500,0.9,TreeIPF,X5,200,0,,1.17,0.97,0.03

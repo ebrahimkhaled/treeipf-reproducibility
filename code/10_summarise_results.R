@@ -68,7 +68,7 @@ summarise_study <- function(study) {
 }
 
 if (sys.nframe() == 0L) {
-  for (st in c("S1", "S2", "S3", "S4", "S5")) {
+  for (st in c("S1", "S2", "S3", "S4", "S5", "S1_rho09")) {
     s <- summarise_study(st)
     if (is.null(s)) next
     fwrite(s$perf, file.path(res_dir, sprintf("sim_%s_performance.csv", st)))

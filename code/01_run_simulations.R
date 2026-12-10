@@ -213,11 +213,14 @@ tasks_for <- function(s) {
                 mk("S4", "binomial", n = 600L, rho = 0.4, b5 = c(0, 0.075, 0.15, 0.225, 0.30, 0.45), seed0 = 810000L)),
     "5" = rbind(mk("S5", fams, "nonlinear", n = c(600L, 1500L), rho = 0.4, seed0 = 900000L),
                 mk("S5", "binomial", "rare", n = 1500L, rho = 0.4, seed0 = 910000L),
-                mk("S5", fams, "p12", n = 1500L, rho = 0.4, seed0 = 920000L)))
+                mk("S5", fams, "p12", n = 1500L, rho = 0.4, seed0 = 920000L)),
+    # Study 1 at stronger correlation (rho = 0.9), own seeds and folder,
+    # so the published Study 1 cells and their seeds stay unchanged
+    "9" = mk("S1", fams, n = c(600L, 1500L), rho = 0.9, seed0 = 960000L)[, dir := "S1_rho09"])
 }
 
 rep_file <- function(task) {
-  file.path(root_dir, "results", "reps", task$study,
+  file.path(root_dir, "results", "reps", if (is.null(task$dir)) task$study else task$dir,
             sprintf("%s_%s_n%d_r%.1f_d%d_a%.2f_b%.3f_%03d.rds", task$family, task$scenario,
                     task$n, task$rho, task$depth, task$alpha, task$b5, task$rep))
 }

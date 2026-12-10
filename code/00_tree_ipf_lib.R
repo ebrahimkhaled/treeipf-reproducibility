@@ -639,21 +639,22 @@ tree_ipf_boot <- function(forest, fit, B_boot = 30L, M = 2200L, alpha = 0.05) {
   n <- forest$n_hat
   keep <- c("est", "se")
   draws <- matrix(NA_real_, B_boot, length(fit$est), dimnames = list(NULL, names(fit$est)))
+  s2 <- rep(NA_real_, B_boot)      # residual variance re-estimated in each bootstrap world
   vn <- forest$var_names
   for (r in seq_len(B_boot)) {
     idx <- sample.int(nrow(fit$Z), n, TRUE, prob = fit$q)
     Xs <- fit$Z[idx, , drop = FALSE]
     m <- fit$mu[idx]
     ys <- if (forest$family == "gaussian") {
-      s2 <- if (!is.na(fit$sigma2)) fit$sigma2 else forest$sigma2
-      m + rnorm(n, 0, sqrt(s2))
+      s2_fit <- if (!is.na(fit$sigma2)) fit$sigma2 else forest$sigma2
+      m + rnorm(n, 0, sqrt(s2_fit))
     } else rbinom(n, 1, m)
     fs <- tryCatch(refit_like(forest, Xs, ys), error = function(e) NULL)
     if (is.null(fs)) next
     fb <- tryCatch(tree_ipf(fs, M = M, alpha = alpha), error = function(e) NULL)
-    if (!is.null(fb)) draws[r, ] <- fb$est
+    if (!is.null(fb)) { draws[r, ] <- fb$est; s2[r] <- fb$sigma2 }
   }
-  list(draws = draws, se = apply(draws, 2, sd, na.rm = TRUE),
+  list(draws = draws, sigma2 = s2, se = apply(draws, 2, sd, na.rm = TRUE),
        bias = colMeans(draws, na.rm = TRUE) - fit$est)
 }
 

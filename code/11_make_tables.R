@@ -25,7 +25,7 @@ tab_study1 <- function() {
   w <- merge(w, inf[, .(family, n, rho, rho12)], by = c("family", "n", "rho"))
   w[, family := factor(family, c("gaussian", "binomial"))]; setorder(w, family, rho, n)
   L <- c("\\begin{table*}[!t]",
-         "\\caption{\\TreeIPF{} in Study 1: relative bias, SE/SD ratio and coverage for three predictors, and Type I error for the null predictor}\\label{tab:study1}",
+         "\\caption{\\TreeIPF{} in Study 1: bias, SE/SD ratio, coverage and Type I error}\\label{tab:study1}",
          "\\footnotesize\\setlength{\\tabcolsep}{2.6pt}",
          "\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}llrrrrrrrrrrr@{}}", "\\toprule",
          " & & & \\multicolumn{3}{c}{$X_1$ (correlated)} & \\multicolumn{3}{c}{$X_3$ (skewed)} & \\multicolumn{3}{c}{$X_4$ (binary)} & $X_5$ (null) \\\\",
@@ -42,7 +42,7 @@ tab_study1 <- function() {
     if (i < nrow(w) && w$family[i + 1] != r$family) L <- c(L, "\\midrule")
   }
   L <- c(L, "\\botrule", "\\end{tabular*}",
-         "\\par\\vspace{2pt}\\noindent{\\scriptsize Bias \\%: mean relative bias against the target (here the true coefficient). SE/SD: mean model-based SE divided by the empirical SD of the estimates. Cover: coverage of nominal 95\\% intervals. 200 replicates per row. Largest Monte Carlo SE in the table: ", paste0(f3(max(g$mcse_cov[g$term != "(Intercept)"], na.rm = TRUE), 3), " for coverage, ", pct(max(g[term %in% c("X1","X3","X4"), mcse_bias / abs(target)]), 1), "\\% for relative bias, ", f3(max(g$mcse_rej[g$term == "X5"]), 3), " for Type I error. Other methods and the rebuilt correlations: Additional file~1, Tables~S1--S3.}"),
+         "\\par\\vspace{2pt}\\noindent{\\scriptsize $X_1$, $X_3$ and $X_4$ have an effect; $X_5$ is the null predictor. Bias \\%: mean relative bias against the target (here the true coefficient). SE/SD: mean model-based SE divided by the empirical SD of the estimates. Cover: coverage of nominal 95\\% intervals. 200 replicates per row. Largest Monte Carlo SE in the table: ", paste0(f3(max(g$mcse_cov[g$term != "(Intercept)"], na.rm = TRUE), 3), " for coverage, ", pct(max(g[term %in% c("X1","X3","X4"), mcse_bias / abs(target)]), 1), "\\% for relative bias, ", f3(max(g$mcse_rej[g$term == "X5"]), 3), " for Type I error. Other methods and the rebuilt correlations: Additional file~1, Tables~S1--S3.}"),
          "\\end{table*}")
   write_tab(L, "tab_study1.tex")
 }
@@ -56,7 +56,7 @@ tab_libs <- function() {
   lab <- c("Oracle (full data)", "XGBoost: TreeIPF", "XGBoost: covers used as counts", "scikit-learn: TreeIPF",
            "ranger: TreeIPF", "XGBoost: Unif-rootn", "scikit-learn: Unif-rootn", "ranger: Unif-rootn")
   L <- c("\\begin{table*}[!t]",
-         "\\caption{\\TreeIPF{} on model files saved by XGBoost, scikit-learn and ranger (Study 7; $n=1500$, $\\rho=0.4$, 100 cohorts)}\\label{tab:libs}",
+         "\\caption{\\TreeIPF{} on model files saved by XGBoost, scikit-learn and ranger (Study 7)}\\label{tab:libs}",
          "\\footnotesize\\setlength{\\tabcolsep}{3.5pt}",
          "\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}llrrrrrrr@{}}", "\\toprule",
          " & & & \\multicolumn{2}{c}{$X_1$ (correlated)} & \\multicolumn{2}{c}{$X_4$ (binary)} & $X_5$ & \\\\",
@@ -75,7 +75,7 @@ tab_libs <- function() {
     if (fam == "gaussian") L <- c(L, "\\midrule")
   }
   L <- c(L, "\\botrule", "\\end{tabular*}",
-         "\\par\\vspace{2pt}\\noindent{\\scriptsize $\\hat n$: cohort size read from the file (true $n=1500$). Bias \\%, Cover, Type I and SE/SD as in Table~\\ref{tab:study1}; Monte Carlo SE about 0.022 for coverage near 0.95 with 100 cohorts.}",
+         "\\par\\vspace{2pt}\\noindent{\\scriptsize $n=1500$, $\\rho=0.4$, 100 cohorts. $\\hat n$: cohort size read from the file. Bias \\%, Cover, Type I and SE/SD as in Table~\\ref{tab:study1}; Monte Carlo SE about 0.022 for coverage near 0.95 with 100 cohorts.}",
          "\\end{table*}")
   write_tab(L, "tab_libs.tex")
 }
@@ -91,7 +91,7 @@ tab_ist <- function() {
           "All 12 from ensembles: Unif-rootn", "All 12 from ensembles: Naive-Unif")
   cell <- function(e) sprintf("%s (%s, %s)", f3(e$OR, 2), f3(e$OR_lb, 2), f3(e$OR_ub, 2))
   L <- c("\\begin{table*}[!t]",
-         "\\caption{International Stroke Trial: pooled odds ratios (95\\% CI) and $I^2$ when all 12 countries enter from their full-data regressions or from their boosted ensembles}\\label{tab:ist}",
+         "\\caption{International Stroke Trial: pooled odds ratios from full-data regressions and from boosted ensembles}\\label{tab:ist}",
          "\\footnotesize\\setlength{\\tabcolsep}{3pt}",
          "\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}lrrrrrr@{}}", "\\toprule",
          " & \\multicolumn{2}{c}{Full-data regressions} & \\multicolumn{2}{c}{\\TreeIPF{}} & \\multicolumn{2}{c}{\\TreeIPF{} + bootstrap} \\\\",
@@ -104,7 +104,7 @@ tab_ist <- function() {
                      cell(b), " & ", f3(b$I2, 0), " \\\\"))
   }
   L <- c(L, "\\botrule", "\\end{tabular*}",
-         "\\par\\vspace{2pt}\\noindent{\\scriptsize Random-effects meta-analysis (REML) of 12 countries (15{,}580 patients). Full-data regressions: logistic regression on each country's data. Other columns: each country enters only through its boosted ensemble. $I^2$ in \\%. Naive-Unif and Unif-rootn: Fig.~\\ref{fig:ist}; hybrid analyses: Additional file~1.}",
+         "\\par\\vspace{2pt}\\noindent{\\scriptsize Random-effects meta-analysis (REML) of 12 countries (15{,}580 patients); pooled odds ratios with 95\\% CIs. Full-data regressions: logistic regression on each country's data. Other columns: each country enters only through its boosted ensemble. $I^2$ in \\%. Naive-Unif and Unif-rootn: Fig.~\\ref{fig:ist}; hybrid analyses: Additional file~1.}",
          "\\end{table*}")
   write_tab(L, "tab_ist.tex")
 }
@@ -299,5 +299,65 @@ tab_s8 <- function() {
   write_tab(c(L, readLines(file.path(tab_dir, "tmp4.tex"))), "tab_s8_hyper.tex"); file.remove(file.path(tab_dir, "tmp4.tex"))
 }
 
-for (f in c("tab_s8", "tab_checks", "tab_s1b", "tab_s7", "tab_study1", "tab_libs", "tab_ist", "tab_s1", "tab_s2", "tab_s3", "tab_s4", "tab_s5", "tab_s6"))
+
+# ---- further checks: pair diagnostic, grid size,
+# ---- number of bootstrap draws
+tab_s9 <- function() {
+  ps <- rd("pair_diagnostic_sim.csv"); pc <- rd("pair_diagnostic_clinical.csv")
+  gs <- rd("checks_grid_size.csv"); gp <- rd("checks_grid_physionet_followup_raw.csv")
+  gp0 <- rd("checks_grid_size_physionet.csv"); bb <- rd("sim_S6_bootstrap_by_B_headline.csv"); mc <- rd("sim_S6_bootstrap_mc_error.csv")
+  if (is.null(ps) || is.null(bb)) return(invisible())
+  brk <- c(-Inf, 0, 0.05, 0.10, 0.20, 0.30, 0.50, Inf)
+  lab <- c("0", "0--0.05", "0.05--0.10", "0.10--0.20", "0.20--0.30", "0.30--0.50", "$>0.50$")
+  bin <- function(x) factor(as.character(cut(x, brk, labels = lab, right = TRUE)), lab)
+  ps[, `:=`(b = bin(cos_mass), share = rec / emp)]
+  pc <- pc[abs(emp) >= 0.1]; pc[, `:=`(b = bin(cos_mass), share = rec / emp)]
+  a <- ps[, .(ns = .N, ss = mean(share)), keyby = b]
+  ph <- pc[cohort == "PhysioNet", .(nph = .N, sph = median(share)), keyby = b]
+  pm <- pc[cohort == "Pima", .(npi = .N, spi = median(share)), keyby = b]
+  d <- data.table(b = factor(lab, lab))
+  d <- merge(merge(merge(d, a, by = "b", all.x = TRUE), ph, by = "b", all.x = TRUE), pm, by = "b", all.x = TRUE)
+  for (v in c("ns", "nph", "npi")) d[is.na(get(v)), (v) := 0L]
+  d[abs(ss) < 0.005, ss := 0]          # print 0.00, not -0.00, for the stumps
+  d[, `:=`(b = as.character(b), c1 = as.character(ns), c2 = f3(ss, 2), c3 = as.character(nph), c4 = f3(sph, 2),
+           c5 = as.character(npi), c6 = f3(spi, 2))]
+  longtab(d, c("b", "c1", "c2", "c3", "c4", "c5", "c6"),
+          c("Co-split mass", "Sim.\\ cohorts", "Share rebuilt", "PhysioNet pairs", "Share rebuilt", "Pima pairs", "Share rebuilt"),
+          sprintf("Pair diagnostic: share of the true correlation that \\TreeIPF{} rebuilt, by the co-split mass of the pair (share of training mass whose path splits on both predictors, averaged over trees). Simulation: Studies 1 ($\\rho=0.4, 0.7$) and 2 (depth 1--5), mean over cohorts (correlation between co-split mass and share rebuilt %.2f). Clinical: pairs with true $|r|\\ge0.1$ over 50 runs, median.", cor(ps$cos_mass, ps$share)),
+          "tab:pairs", "tab_s9_revision.tex", "lrrrrrr")
+  L <- readLines(file.path(tab_dir, "tab_s9_revision.tex"))
+
+  g <- gs[, .(bias = mean(rel_bias[term %in% c("X1", "X2", "X3", "X4")]), r = mean(grid_sd_over_se), secs = mean(secs)), by = .(family, M)]
+  g[, family := fam_lab[family]]; setorder(g, family, M)
+  g[, `:=`(m = format(M, big.mark = ","), a = neg(pct(bias, 1)), c = f3(r, 2), s = f3(secs, 1))]
+  g[duplicated(family), family := ""]
+  longtab(g, c("family", "m", "a", "c", "s"), c("Model", "$M$", "Bias (\\%)", "Grid SD / SE", "Seconds"),
+          "Grid size in simulation (Study 1, $n=1500$, $\\rho=0$ and 0.7, 25 cohorts, three grids each): mean relative bias of the non-null slopes, SD of the estimate across grids divided by the model-based SE (mean over slopes), and time per fit.",
+          "tab:gridM", "tmp5.tex", "lrrrr")
+  L <- c(L, readLines(file.path(tab_dir, "tmp5.tex")))
+  gp <- gp[term != "(Intercept)", .(r = sd(est) / mean(se)), by = .(M, iters, term)][, .(r = mean(r), rmax = max(r)), by = .(M, iters)]
+  g0 <- gp0[, .(r = mean(grid_sd_over_se), rmax = max(grid_sd_over_se)), by = M][, iters := 150L]
+  g0 <- g0[!M %in% gp[iters == 150L, M]]
+  gq <- rbind(g0, gp, use.names = TRUE); setorder(gq, M, iters)
+  gq[, `:=`(m = format(M, big.mark = ","), it = as.character(iters), a = f3(r, 2), b = f3(rmax, 2))]
+  longtab(gq, c("m", "it", "a", "b"), c("$M$", "SMART updates", "Grid SD / SE (mean)", "Largest"),
+          "Grid size in PhysioNet ($n=11{,}589$, ten predictors, one ensemble): SD of the estimate across grids divided by the model-based SE (20 grids at $M=5{,}000$ and $20{,}000$, five grids otherwise).",
+          "tab:gridP", "tmp5.tex", "rrrr")
+  L <- c(L, readLines(file.path(tab_dir, "tmp5.tex")))
+
+  b <- merge(bb, mc, by = "B")
+  b[, `:=`(a = pct(red_linear), c = pct(red_nonlinear), d = f3(cov_model, 2), e = f3(cov_bc, 2), f = f3(cov_bc_min, 2),
+           g = f3(cov_basic, 2), h = f3(rmse_ratio, 2))]
+  b[, i := ifelse(B == max(B), "--", pct(se_rel_dev_median))]
+  b[, j := ifelse(B == max(B), "--", f3(bias_dev_over_se_median, 2))]
+  longtab(b, c("B", "a", "c", "e", "f", "g", "h", "i", "j"),
+          c("$B^{\\ast}$", "Bias cut, lin.\\ (\\%)", "Bias cut, nonlin.\\ (\\%)", "Cover", "Lowest cover", "Percentile cover",
+            "RMSE ratio", "SE change (\\%)", "Bias change / SE"),
+          "Study 6 with $B^{\\ast}=30$, 50, 100 and 200 bootstrap draws (the first $B^{\\ast}$ draws of one run of 200; the first 30 equal the run reported in the paper). Medians over the ten settings and four non-null slopes: reduction of the absolute bias, coverage of the corrected interval, its lowest value, coverage of the basic percentile interval and RMSE ratio (linear working model). Last two columns: median distance of the per-cohort bootstrap SE (relative) and bias correction (in units of the model-based SE) from their values at $B^{\\ast}=200$.",
+          "tab:bootB", "tmp5.tex", "rrrrrrrrr")
+  L <- c(L, readLines(file.path(tab_dir, "tmp5.tex"))); file.remove(file.path(tab_dir, "tmp5.tex"))
+  write_tab(L, "tab_s9_revision.tex")
+}
+
+for (f in c("tab_s9", "tab_s8", "tab_checks", "tab_s1b", "tab_s7", "tab_study1", "tab_libs", "tab_ist", "tab_s1", "tab_s2", "tab_s3", "tab_s4", "tab_s5", "tab_s6"))
   tryCatch({ get(f)(); cat(f, "ok\n") }, error = function(e) message(f, ": ", conditionMessage(e)))
