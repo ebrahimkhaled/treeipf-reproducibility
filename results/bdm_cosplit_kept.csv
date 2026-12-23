@@ -1,0 +1,17 @@
+lab,bin,n,med
+"PhysioNet, own boosting",b3,208,0.657756946607508
+"PhysioNet, own boosting",b2,439,0.611963382572354
+"PhysioNet, own boosting",b1,217,0.202701616822524
+"PhysioNet, own boosting",b0,86,0.110507808479436
+"Pima, own boosting",b3,283,0.824706901011085
+"Pima, own boosting",b1,351,0.504749013034157
+"Pima, own boosting",b2,111,0.807835361995081
+"Pima, own boosting",b0,5,0.111845971745967
+"METABRIC, XGBoost files",b3,161,0.437430736607837
+"METABRIC, XGBoost files",b0,1055,0.0214772211425133
+"METABRIC, XGBoost files",b1,1937,0.124374609285749
+"METABRIC, XGBoost files",b2,397,0.292747140631266
+Published files with public records,b3,7,0.999086706475811
+Published files with public records,b0,17,0.00330192455907579
+Published files with public records,b1,7,0.0443107427344009
+Published files with public records,b2,5,0.936714459233563

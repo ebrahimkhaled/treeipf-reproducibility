@@ -1,12 +1,12 @@
 # ==============================================================================
-# 11_make_tables.R  --  LaTeX tables (manuscript and Additional file 1) built
+# 11_make_tables.R  --  LaTeX tables of Additional file 1, built
 # directly from the result CSVs, so that no number is typed by hand.
 # ==============================================================================
 
 suppressPackageStartupMessages(library(data.table))
 root_dir <- normalizePath(Sys.getenv("TREEIPF_ROOT", "."), winslash = "/")
 res <- file.path(root_dir, "results")
-tab_dir <- file.path(root_dir, "manuscript", "tables")
+tab_dir <- file.path(root_dir, "tables")
 dir.create(tab_dir, showWarnings = FALSE)
 
 # a value that rounds to zero is printed without a minus sign ("0", not "-0")
@@ -182,7 +182,7 @@ tab_s3 <- function() {
   longtab(b, c("wm", "family", "n", "rho", "term", "b0", "b1", "sd0", "s0", "s1", "c0", "c1", "c2", "c3"),
           c(h2("Working", "model"), "Model", "$n$", "$\\rho$", "Term", "Bias", h2("Bias", "(corr.)"), h2("Emp", "SD"), h2("SE", "model"),
             h2("SE", "boot"), h2("Cov", "model"), h2("Cov", "boot"), h2("Cov", "corr."), h2("Cov", "basic")),
-          "Study 6: parametric bootstrap (30 retrained ensembles per cohort, 100 cohorts per setting). Working model: correct (linear outcome model of Study 1) or misspecified (nonlinear setting of Study 5); Model: type of outcome. Cov corr.: bias-corrected estimate with the larger of the two SEs; Cov basic: basic bootstrap interval.",
+          "Study 6: parametric bootstrap (30 retrained ensembles per cohort, 100 cohorts per setting). Working model: correct (outcome models of Study 1) or misspecified (nonlinear setting of Study 5); Model: type of outcome. Cov corr.: bias-corrected estimate with the larger of the two SEs; Cov basic: basic bootstrap interval.",
           "tab:s3", "tab_s3_bootstrap.tex", "lllllrrrrrrrrr", pre = "\\setlength{\\tabcolsep}{2.5pt}")
 }
 

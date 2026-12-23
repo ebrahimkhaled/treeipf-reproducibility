@@ -43,3 +43,13 @@ PhysioNet: 12,000 stays, all with known outcome; 11,607 complete on the ten pred
 - PhysioNet 2012 is a single source: MIMIC-II ICU stays from one hospital (sets A-C are random thirds of it).
 - The IST groups are the countries of one randomised trial, not separate registries.
 - Treatment allocation (aspirin, heparin) is not used. It was randomised, hence independent of the covariates, and the reference logistic regression and the tree method use exactly the same covariates, so the method comparison is like with like.
+
+## Data that are downloaded by a script
+
+**METABRIC**, breast tumours, cBioPortal study `brca_metabric`, Open Database License (ODbL). Not included here. `python code/get_metabric.py` takes the expression of 16 genes and four clinical fields from the web API of cBioPortal, and `Rscript code/31_bdm_metabric.R prep` builds the analysis file `metabric/metabric_panel.csv` (1,835 tumours, 495 relapses within five years; the numbers left out are in `results/bdm_metabric_flow.csv`). Cite Curtis et al. (2012), *Nature* 486:346-352, Rueda et al. (2019), *Nature* 567:399-404, and Cerami et al. (2012), *Cancer Discovery* 2:401-404.
+
+**Model files published by other groups.** Not included here. `python code/get_public_models.py` downloads them and compares them with the check sums of the files that we used.
+
+- `public_models/sources.csv`: address, licence and publication of every file.
+- `public_models/SHA256SUMS.txt`: check sums. `covid_za/model.json` is missing there, because it is made from the binary file by `xgb_binary_to_json.py`.
+- `public_models/published_numbers.csv`: cohort sizes, means and SDs that the owners published, with the place where each number stands. They were collected before the rebuilt numbers were seen.

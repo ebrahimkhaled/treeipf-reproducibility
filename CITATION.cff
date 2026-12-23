@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use these materials, please cite them as below."
-title: "Reproduction materials: regression coefficients and cohort statistics from shared tree-ensemble models"
+title: "Reproduction materials: regression coefficients and cohort statistics from shared tree-ensemble files"
 type: software
 license: MIT
 authors:
@@ -8,6 +8,6 @@ authors:
     given-names: Ebrahim Khaled
     orcid: "https://orcid.org/0009-0006-7839-8778"
     affiliation: "Alexandria University"
-version: 1.1.2
-date-released: 2026-12-10
+version: 2.0.0
+date-released: 2026-12-23
 repository-code: "https://github.com/ebrahimkhaled/treeipf-reproducibility"

@@ -24,7 +24,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-DEFAULT_RAW = r"D:\Research\paper_tfm_calibration\rebuild\data\raw"
+DEFAULT_RAW = "raw"
 DATA = Path(__file__).resolve().parents[1] / "data"
 
 N_COUNTRIES = 12

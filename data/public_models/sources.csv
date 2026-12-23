@@ -1,0 +1,21 @@
+folder,file,address,licence,publication
+clif,lgbm_model_20240628-092136.txt,https://raw.githubusercontent.com/Common-Longitudinal-ICU-data-Format/CLIF-proof-of-concept/f759cae63466a398661cb57fe643da6f05105792/Mortality_model/models/lgbm_model_20240628-092136.txt,Apache-2.0,https://doi.org/10.1007/s00134-025-07848-7
+ecg_ai,HF_LGBM010_year.txt,https://raw.githubusercontent.com/akbilgic/ECG-AI_Heart_Failure_Prediction/0aeaf38be332b8a2cf2df8ae1f7184b126d9baee/Models_LGBM/HF_LGBM010_year.txt,GPL-3.0,https://doi.org/10.1093/ehjdh/ztab080
+ecg_ai,HF_LGBM110_year.txt,https://raw.githubusercontent.com/akbilgic/ECG-AI_Heart_Failure_Prediction/0aeaf38be332b8a2cf2df8ae1f7184b126d9baee/Models_LGBM/HF_LGBM110_year.txt,GPL-3.0,https://doi.org/10.1093/ehjdh/ztab080
+ecg_ai,HF_LGBM210_year.txt,https://raw.githubusercontent.com/akbilgic/ECG-AI_Heart_Failure_Prediction/0aeaf38be332b8a2cf2df8ae1f7184b126d9baee/Models_LGBM/HF_LGBM210_year.txt,GPL-3.0,https://doi.org/10.1093/ehjdh/ztab080
+ecg_ai,HF_LGBM310_year.txt,https://raw.githubusercontent.com/akbilgic/ECG-AI_Heart_Failure_Prediction/0aeaf38be332b8a2cf2df8ae1f7184b126d9baee/Models_LGBM/HF_LGBM310_year.txt,GPL-3.0,https://doi.org/10.1093/ehjdh/ztab080
+ecg_ai,HF_LGBM410_year.txt,https://raw.githubusercontent.com/akbilgic/ECG-AI_Heart_Failure_Prediction/0aeaf38be332b8a2cf2df8ae1f7184b126d9baee/Models_LGBM/HF_LGBM410_year.txt,GPL-3.0,https://doi.org/10.1093/ehjdh/ztab080
+covid_za,pdig.0000309.s016.model,https://journals.plos.org/digitalhealth/article/file?type=supplementary&id=10.1371/journal.pdig.0000309.s016,CC BY 4.0,https://doi.org/10.1371/journal.pdig.0000309
+covid_il,lgbm_model_all_features.txt,https://raw.githubusercontent.com/nshomron/covidpred/4013af18309ee94711a197d7a3c7ae062500d67e/lgbm_model_all_features.txt,none stated,https://doi.org/10.1038/s41746-020-00372-6
+covid_il,lgbm_model_balanced_features.txt,https://raw.githubusercontent.com/nshomron/covidpred/4013af18309ee94711a197d7a3c7ae062500d67e/lgbm_model_balanced_features.txt,none stated,https://doi.org/10.1038/s41746-020-00372-6
+covid_il,corona_tested_individuals_ver_006.english.csv.zip,https://raw.githubusercontent.com/nshomron/covidpred/4013af18309ee94711a197d7a3c7ae062500d67e/data/corona_tested_individuals_ver_006.english.csv.zip,none stated,https://doi.org/10.1038/s41746-020-00372-6
+diabetes_cn,xgboost_model.json,https://raw.githubusercontent.com/drjaber2000/incident-diabetes-prediction/d6d4d4a9aae8593404090af60f6bb50057d8e15a/models/xgboost_model.json,MIT,https://github.com/drjaber2000/incident-diabetes-prediction
+diabetes_cn,logistic_3y.json,https://raw.githubusercontent.com/drjaber2000/incident-diabetes-prediction/d6d4d4a9aae8593404090af60f6bb50057d8e15a/models/logistic_3y.json,MIT,https://github.com/drjaber2000/incident-diabetes-prediction
+liver,clinical_semantic_xgboost_model.json,https://raw.githubusercontent.com/TaouliLab/LiverNoduleRadiomics/8f34e5b04b5cab8e446a4c091d288c914cc65b98/models/clinical_semantic_xgboost/model.json,CC BY-NC 4.0,https://doi.org/10.3390/cancers18244055
+liver,clinical_semantic_xgboost_manifest.json,https://raw.githubusercontent.com/TaouliLab/LiverNoduleRadiomics/8f34e5b04b5cab8e446a4c091d288c914cc65b98/models/clinical_semantic_xgboost/manifest.json,CC BY-NC 4.0,https://doi.org/10.3390/cancers18244055
+liver,clinical_only_xgboost_model.json,https://raw.githubusercontent.com/TaouliLab/LiverNoduleRadiomics/8f34e5b04b5cab8e446a4c091d288c914cc65b98/models/clinical_only_xgboost/model.json,CC BY-NC 4.0,https://doi.org/10.3390/cancers18244055
+liver,clinical_only_xgboost_manifest.json,https://raw.githubusercontent.com/TaouliLab/LiverNoduleRadiomics/8f34e5b04b5cab8e446a4c091d288c914cc65b98/models/clinical_only_xgboost/manifest.json,CC BY-NC 4.0,https://doi.org/10.3390/cancers18244055
+lung,single_lgb.pkl,https://zenodo.org/api/records/23911322/files/single_lgb.pkl/content,CC BY 4.0,https://doi.org/10.5281/zenodo.23911322
+lung,lr_coefficients.json,https://zenodo.org/api/records/23911322/files/lr_coefficients.json/content,CC BY 4.0,https://doi.org/10.5281/zenodo.23911322
+lung,table1_baseline.csv,https://zenodo.org/api/records/23911322/files/table1_baseline.csv/content,CC BY 4.0,https://doi.org/10.5281/zenodo.23911322
+lung,train_data.xlsx,https://zenodo.org/api/records/23911322/files/train_data.xlsx/content,CC BY 4.0,https://doi.org/10.5281/zenodo.23911322

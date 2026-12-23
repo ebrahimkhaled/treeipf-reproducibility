@@ -1,5 +1,9 @@
 results/reps/
 results/libmodels/
+data/metabric/
+data/public_models/*/
+tables/
+Additional file 2.xlsx
 *.Rhistory
 .RData
 __pycache__/

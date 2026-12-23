@@ -1,0 +1,8 @@
+file,rule,mean,sd,max_dev
+"XGBoost, squared error",first tree,1498.3625,19.467091339027,53.75
+"XGBoost, squared error",all trees,1500.806189431,2.35256611205451,7.32421875
+"LightGBM, both outcomes",first tree,1499.7875,20.4875828001981,56.25
+"LightGBM, both outcomes",all trees,1499.94235292702,2.88151182474446,7.74509803921569
+"XGBoost, logistic, class weight 1, starting probability 0.5",first tree,1484,,
+"XGBoost, logistic, class weight 3, starting probability 0.5",first tree,2949,,
+"XGBoost, logistic, class weight 10, starting probability 0.5",first tree,7662,,
