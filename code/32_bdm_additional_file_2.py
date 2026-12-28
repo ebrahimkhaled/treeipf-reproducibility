@@ -22,6 +22,14 @@ old = ast.literal_eval(re.search(r"^sheets = (\[.*?^\])", src, re.S | re.M).grou
 old = [(n, re.sub(r"\s*\((?:co-split[^)]*, )?Table S\d+\)", "", d)) for n, d in old]
 old = [(n, d.replace("Clinical audits:", "Clinical datasets:").replace("PhysioNet audit:", "PhysioNet:")) for n, d in old]
 
+# the bootstrap correction has two rounds since the revision of December 2026
+two = {"sim_S6_bootstrap": "Study 6: bootstrap correction, columns _bc with two rounds, _bc1 with the first round alone",
+       "sim_S6_bootstrap_by_B": "Study 6: one round with 30, 50, 100 and 200 bootstrap draws (Table S20)",
+       "sim_S6_bootstrap_by_B_headline": "Study 6: one round, headline results by number of bootstrap draws",
+       "sim_S6_bootstrap_mc_error": "Study 6: one round, Monte Carlo error of the bootstrap within a cohort",
+       "sim_S8_wrong_hyper": "Study 8: bootstrap with wrong training settings, columns _bc with two rounds, _bc1 with the first round alone"}
+old = [(n, two.get(n, d)) for n, d in old]
+
 # "Table 1 design" in the result files is the baseline-table method of the article
 new = [
     ("bdm_rivals_performance", "Study 1: leaf-box mixture, baseline-table method (named Table 1 design here), PD by recursion"),
@@ -66,10 +74,29 @@ new = [
     ("bdm_nhat", "Disclosure: cohort size read from the files of each library"),
     ("bdm_grid_noise", "Grid: variation between grids on PhysioNet, plain and refined"),
     ("bdm_timing", "Computing times"),
+    ("rev_S6_performance", "Study 6: all measures for no correction, one round, two rounds and the full-data regression"),
+    ("rev_leak_performance", "Study 4, second part: predictor without effect, correlated with X1"),
+    ("rev_leak_parts", "Study 4, second part: estimate for X1 and X5, model part and TreeIPF"),
+    ("rev_weights_performance", "Study 7, class weights: files read with the weights ignored and undone"),
+    ("rev_weights_info", "Study 7, class weights: cohort size and mean risk read from the files"),
+    ("rev_default_performance", "Study 7, default training settings"),
+    ("rev_default_info", "Study 7, default training settings: cohort size, correlation, region"),
+    ("rev_markov", "Rebuilt correlation and common paths (Proposition 2)"),
+    ("rev_ties", "Bootstrap cohorts with and without ties, change in units of the SE"),
+    ("rev_public_events", "Published files: share of events from the starting value"),
+    ("rev_node_values_physio", "Node counts computed from node values: PhysioNet"),
+    ("rev_node_values_pima", "Node counts computed from node values: Pima"),
+    ("rev_node_values_diabetes", "Node counts computed from node values: published diabetes file"),
+    ("rev_node_values_published", "Patients in the first tree computed from node values and gains: published LightGBM files"),
+    ("rev_corr04_performance", "Study 1, correlation 0.4: TreeIPF, Marg-IPF and the baseline-table method with their own bootstrap"),
 ]
 
 # the result files keep the names used in the code
 names = [
+    ("TreeIPF + bootstrap", "TreeIPF with the bootstrap correction (two rounds)"),
+    ("TreeIPF + bootstrap, one round", "the first round alone (first version of the correction)"),
+    ("TreeIPF, weights ignored", "a file with class weights read as if it had none"),
+    ("Full data inside", "full-data regression inside the region"),
     ("Table 1 design", "baseline-table method"),
     ("Oracle", "full-data regression on the patient data"),
     ("glm", "full-data regression (clinical data)"),

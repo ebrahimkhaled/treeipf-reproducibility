@@ -333,7 +333,7 @@ tab_s8 <- function() {
   t1 <- t1[term != "X5"]; t1[, family := fam_lab[family]]; setorder(t1, family, arm, term)
   t1[, `:=`(a = neg(pct(rel_bias, 1)), b = neg(pct(ens_rel, 1)), c = f3(coverage, 2), d = f3(B, 0))]
   longtab(t1, c("family", "arm", "term", "d", "b", "a", "c"),
-          c("Model", "Tuning", "Term", "Trees", "Ensemble part (\\%)", "TreeIPF bias (\\%)", "Cover"),
+          c("Model", "Tuning", "Term", "Trees", "Model part (\\%)", "TreeIPF bias (\\%)", "Cover"),
           sprintf("Study 8: two other tunings of the shared ensemble (100 cohorts, $n=1500$, $\\rho=0.4$). Fast: learning rate 0.3, 100 trees, depth 6, minimum leaf 5. Slow: learning rate 0.02, up to 400 trees by cross-validation. Monte Carlo SE of the coverage (100 cohorts): %s at 0.90, at most %s (coverage %s).",
                   f3(mc_prop(0.9, 100), 2), f3(max(mc_prop(t1$coverage, 100)), 2), f3(t1$coverage[which.max(mc_prop(t1$coverage, 100))], 2)),
           "tab:s8a", "tab_s8_hyper.tex", "lllrrrr")
@@ -342,8 +342,8 @@ tab_s8 <- function() {
   t2[, arm := c(correct = "correct", tau1 = "subsampling assumed 1", lambda0 = "leaf penalty assumed 0", halfB = "half the trees")[arm]]
   t2[, `:=`(a = neg(pct(rel_bias, 1)), b = neg(pct(rel_bias_bc, 1)), c = f3(cov_model, 2), d = f3(cov_bc, 2))]
   longtab(t2, c("arm", "term", "a", "b", "c", "d"),
-          c("Hyperparameters used", "Term", "Bias (\\%)", "Corrected bias (\\%)", "Cover", "Cover, corrected"),
-          sprintf("Study 8: bootstrap correction with wrong hyperparameters (logistic outcome, 50 cohorts, 20 refits). Monte Carlo SE of the coverages (50 cohorts): %s at 0.90, at most %s (coverage %s).",
+          c("Training settings used", "Term", "Bias (\\%)", "Corrected bias (\\%)", "Cover", "Cover, corrected"),
+          sprintf("Study 8: bootstrap correction (two rounds of 30 refits) with wrong training settings (logistic outcome, 50 cohorts). A wrong subsampling fraction also changes the cohort size and with it the SE. Monte Carlo SE of the coverages (50 cohorts): %s at 0.90, at most %s (coverage %s).",
                   f3(mc_prop(0.9, 50), 2), f3(max(mc_prop(c(t2$cov_model, t2$cov_bc), 50)), 2),
                   f3(c(t2$cov_model, t2$cov_bc)[which.max(mc_prop(c(t2$cov_model, t2$cov_bc), 50))], 2)),
           "tab:s8b", "tmp4.tex", "llrrrr")
@@ -374,7 +374,7 @@ tab_s9 <- function() {
            c5 = as.character(npi), c6 = f3(spi, 2))]
   longtab(d, c("b", "c1", "c2", "c3", "c4", "c5", "c6"),
           c("Co-split mass", "Sim.\\ cohorts", "Share rebuilt", "PhysioNet pairs", "Share rebuilt", "Pima pairs", "Share rebuilt"),
-          sprintf("Pair diagnostic: share of the true correlation that \\TreeIPF{} rebuilt, by the co-split mass of the pair (share of training mass whose path splits on both predictors, averaged over trees). Simulation: Studies 1 ($\\rho=0.4$, 0.7) and 2 (depth 1, 2, 3 and 5), 100 cohorts per setting, mean over cohorts (correlation between co-split mass and share rebuilt %.2f). Clinical: pairs with true $|r|\\ge0.1$ over 50 runs, median.", cor(ps$cos_mass, ps$share)),
+          sprintf("Pair diagnostic (plain grid): share of the true correlation that \\TreeIPF{} rebuilt, by the co-split mass of the pair (share of training mass whose path splits on both predictors, averaged over trees). Simulation: Studies 1 ($\\rho=0.4$, 0.7) and 2 (depth 1, 2, 3 and 5), 100 cohorts per setting, mean over cohorts (correlation between co-split mass and share rebuilt %.2f). Clinical: pairs with true $|r|\\ge0.1$ over 50 runs, median.", cor(ps$cos_mass, ps$share)),
           "tab:pairs", "tab_s9_revision.tex", "lrrrrrr")
   L <- readLines(file.path(tab_dir, "tab_s9_revision.tex"))
 
@@ -416,8 +416,8 @@ tab_s9 <- function() {
   b[, j := ifelse(B == max(B), "--", f3(bias_dev_over_se_median, 2))]
   longtab(b, c("B", "a", "c", "e", "f", "g", "h", "i", "j"),
           c("$B^{\\ast}$", h2("Bias cut,", "correct model (\\%)"), h2("Bias cut,", "misspecified (\\%)"), "Cover", h2("Lowest", "cover"),
-            h2("Percentile", "cover"), h2("RMSE", "ratio"), h2("SE change", "(\\%)"), h2("Bias change", "/ SE")),
-          "Study 6 with $B^{\\ast}=30$, 50, 100 and 200 bootstrap draws (the first $B^{\\ast}$ draws of one run of 200; the first 30 equal the run reported in the paper). Medians over the ten settings and four non-null slopes: reduction of the absolute bias with a correct and with a misspecified working model, coverage of the corrected interval, its lowest value, coverage of the basic percentile interval and RMSE ratio (correct working model). Last two columns: median distance of the per-cohort bootstrap SE (relative) and bias correction (in units of the model-based SE) from their values at $B^{\\ast}=200$.",
+            h2("Basic", "cover"), h2("RMSE", "ratio"), h2("SE change", "(\\%)"), h2("Bias change", "/ SE")),
+          "Study 6, one round of the bootstrap with $B^{\\ast}=30$, 50, 100 and 200 draws (the first $B^{\\ast}$ draws of one run of 200; the first 30 equal the first round reported in the paper). Medians over the ten settings and four non-null slopes: reduction of the absolute bias with a correct and with a misspecified working model, coverage of the corrected interval, its lowest value, coverage of the basic bootstrap interval and RMSE ratio (correct working model). Last two columns: median distance of the per-cohort bootstrap SE (relative) and bias correction (in units of the model-based SE) from their values at $B^{\\ast}=200$.",
           "tab:bootB", "tmp5.tex", "rrrrrrrrr", pre = "\\setlength{\\tabcolsep}{4pt}")
   L <- c(L, readLines(file.path(tab_dir, "tmp5.tex"))); file.remove(file.path(tab_dir, "tmp5.tex"))
   write_tab(L, "tab_s9_revision.tex")

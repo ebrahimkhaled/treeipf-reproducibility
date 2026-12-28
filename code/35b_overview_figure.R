@@ -19,8 +19,9 @@ toy_example <- function() {
 
 fig_overview <- function() {
   source(file.path(root_dir, "code", "00_tree_ipf_lib.R")); source(file.path(root_dir, "code", "21_bdm_lib.R"))
-  o <- toy_example(); X <- o$X; gb <- o$gb; fg <- o$fg; bt <- o$bt; n <- nrow(X)
-  both <- which(vapply(gb$trees, function(t) all(1:2 %in% t$feat), TRUE))[1:2]; est <- fg$est - bt$bias; se <- pmax(bt$se, fg$se)
+  o <- toy_example(); X <- o$X; gb <- o$gb; fg <- o$fg; n <- nrow(X)
+  both <- which(vapply(gb$trees, function(t) all(1:2 %in% t$feat), TRUE))[1:2]
+  r2 <- readRDS(file.path(res, "reps", "bdm_real", "toy_overview_round2.rds")); est <- r2$est; se <- r2$se     # after the second round (49_rev_toy.R)
   BLUE <- "#1B5FB4"; LINE <- "#C3CAD8"
 
   # ---- panel a: drawn in mm ------------------------------------------------------------------------

@@ -2,9 +2,9 @@
 
 Code, simulation results and data preparation for the paper *TreeIPF: regression coefficients and cohort statistics from shared tree-ensemble files without patient data*.
 
-TreeIPF reads a tree-ensemble model file that keeps the number of training patients in every node. From these counts it rebuilds the joint distribution of the predictors by iterative proportional fitting. It then fits a linear or logistic regression to the predictions of the ensemble, inside the region covered by the splits, and takes the cohort size from the root of the trees. A parametric bootstrap that trains the ensemble again corrects the shrinkage of the coefficients. The same functions show what a file discloses about its training cohort.
+TreeIPF reads a tree-ensemble model file that keeps the number of training patients in every node. From these counts it rebuilds the joint distribution of the predictors by iterative proportional fitting. It then fits a linear or logistic regression to the predictions of the ensemble, inside the region covered by the splits, and takes the cohort size from the root of the trees. A parametric bootstrap that trains the ensemble again, in two rounds, corrects the shrinkage of the coefficients. The same functions show what a file discloses about its training cohort.
 
-For routine use there is an R package, `tree2glm`: https://github.com/ebrahimkhaled/tree2glm (version 0.2.0: https://doi.org/10.5281/zenodo.25565647). This archive holds the scripts that produced the numbers, tables and figures of the paper.
+For routine use there is an R package, `tree2glm`: https://github.com/ebrahimkhaled/tree2glm (version 0.3.0: https://doi.org/10.5281/zenodo.25708788). This archive holds the scripts that produced the numbers, tables and figures of the paper.
 
 ## Contents
 
@@ -39,17 +39,32 @@ code/
   30_, 30b_                      model files published by other groups
   29_bdm_timing.R                computing times
 
+  40_rev_boot_lib.R              bootstrap correction in rounds
+  42_rev_lib.R                   class weights undone, counts from node values, co-split mass of every pair
+  41_rev_pilot.R                 pilot for the choice of the correction (own seeds)
+  44_rev_studies.R               second round for Studies 6 to 9 and for the comparison methods; class weights,
+                                 default settings, correlated null predictor, common paths, wrong settings
+  45_rev_sklearn_worker.py       trains the scikit-learn forests for 44
+  46_rev_real.R                  second round for the real data and the published files; tied patients
+  43_rev_node_values.R           counts computed again from node values and gains
+  47_rev_published_weights.R     number of events from the starting values of the published files
+  49_rev_toy.R, 50_rev_leak_parts.R   worked example of Figure 1; estimate of the correlated null predictor in parts
+  51_rev_corr04.R                comparison with the two closest methods, each with its own bootstrap, at a
+                                 correlation of 0.4
+  48_rev_collect.R               summaries of all these runs
+
   10_, 26_                       performance measures with Monte Carlo SEs
-  11_, 27_, 36_                  tables; 36 brings the names of the methods in line with the article
+  11_, 27_, 27b_, 36_            tables; 36 brings the names of the methods in line with the article
   35_bdm_figures_modern.R        Figures 2 to 7; 35b_overview_figure.R draws Figure 1
   14_, 32_                       Additional file 2 (workbook)
 data/      analysis files, sources, licences and exclusion counts (DATA_README.md)
-results/   summary files; replicates.zip and replicates_later_studies.zip hold one file per replicate
+results/   summary files; replicates.zip and replicates_later_studies.zip hold one file per replicate;
+           one_round/ keeps the summaries of the first version of the bootstrap (one round)
 figures/   the seven figures of the article
 rules/     the rules of the later studies, written before the runs
 ```
 
-`bdm` in a file name marks the later studies. The code uses the short names of the working period. The article calls them as follows: `Oracle`, full-data regression; `Oracle-interior`, full-data regression inside the region; `glm`, full-data regression of the clinical data; `Unif-rootn`, Unif-size; `Table 1 design`, baseline-table method. The README sheet of Additional file 2 has the full list.
+`bdm` in a file name marks the later studies and `rev` the last ones, with two rounds of the bootstrap. In the summary files `TreeIPF + bootstrap` stands for two rounds. The code uses the short names of the working period. The article calls them as follows: `Oracle`, full-data regression; `Oracle-interior`, full-data regression inside the region; `glm`, full-data regression of the clinical data; `Unif-rootn`, Unif-size; `Table 1 design`, baseline-table method. The README sheet of Additional file 2 has the full list.
 
 ## Tables and figures from the stored results
 
@@ -60,8 +75,10 @@ Rscript code/10_summarise_results.R
 Rscript code/26_bdm_summaries.R
 Rscript code/31_bdm_metabric.R collect
 Rscript code/33_bdm_physionet.R collect
+Rscript code/48_rev_collect.R S6,hard,libs,many,marg,leak,weights,default,markov,wrong,metabric,physio,ist,ties
 Rscript code/11_make_tables.R
 Rscript code/27_bdm_tables.R
+Rscript code/27b_rev_tables.R
 python  code/36_bdm_names.py
 Rscript code/35_bdm_figures_modern.R
 python  code/32_bdm_additional_file_2.py
@@ -112,7 +129,22 @@ Rscript code/30_bdm_public_files.R 1
 Rscript code/30b_bdm_public_compare.R rows,means
 Rscript code/30b_bdm_public_compare.R coef 4 diagnosis
 Rscript code/30b_bdm_public_compare.R dcoef 4
+
+Rscript code/41_rev_pilot.R 8 12
+Rscript code/44_rev_studies.R round2,libs2,many2,marg2,weights,leak,default,markov,wrong2 8
+Rscript code/46_rev_real.R physio,metabric,istxgb,istown,lung,diabetes,ties 8
+Rscript code/43_rev_node_values.R physio
+Rscript code/43_rev_node_values.R pima
+Rscript code/43_rev_node_values.R diabetes
+Rscript code/43_rev_node_values.R published
+Rscript code/47_rev_published_weights.R
+Rscript code/49_rev_toy.R
+Rscript code/50_rev_leak_parts.R 4
+Rscript code/51_rev_corr04.R run 8
+Rscript code/51_rev_corr04.R collect
 ```
+
+`Rscript code/48_rev_collect.R coef` joins the results for the lung nodule and the diabetes file. It needs the stored fits of these files, so it runs only after `30_bdm_public_files.R`.
 
 Then the commands of the section above. Versions: R 4.4.1 with rpart 4.1.23, data.table, Matrix, MASS, metafor 4.8-0, arrow, jsonlite, readxl, xgboost 3.2.1.1, lightgbm 4.7.0, ranger 0.18.0, ggplot2, patchwork and ggrepel; Python 3.13 with scikit-learn 1.8.0, pandas, pyarrow and openpyxl.
 
